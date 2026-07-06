@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Opakowania zwrotne dla e-commerce i fulfillmentu | bekuplast</title>
+<meta name="description" content="Pojemniki i skrzynki zwrotne dla e-commerce, 3PL i fulfillmentu – totes, kuwety na zwroty, składane skrzynki. Art. 29 PPWR – przeprowadź audyt.">
+<link rel="stylesheet" href="design-system/colors_and_type.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* ===================================================================
+   Makieta layout – używa wyłącznie tokens z colors_and_type.css.
+   Nie definiujemy żadnych kolorów ani typografii inline – wszystko
+   przez var(--bp-*) lub helper classes .bp-*.
+   Per design-system/README.md:
+     - 80px gutter (--s-20), 1352px maxw (--maxw)
+     - 96px section padding-y (--s-24)
+     - Card style: flat 1px ink-100, white bg, 8px radius, hover shadow + ty(-2px)
+     - Buttons: 44px height, 22px padding-x, Manrope 700 14px, -.16px tracking
+=================================================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.bp-base {
+  padding: 40px 20px;
+  background: var(--bp-ink-25);
+}
+
+.wrap { max-width: var(--maxw); margin: 0 auto; }
+
+/* === META-BANNER (dev-only) =================================== */
+.meta-banner {
+  background: var(--bp-green-50);
+  border: 1.5px dashed var(--bp-green-500);
+  padding: 18px 24px; border-radius: var(--r-sm);
+  margin-bottom: 32px;
+  font: var(--t-body-sm); color: var(--bp-ink-700);
+}
+.meta-banner strong { display: block; font: 700 14px/1.4 var(--f-display); margin-bottom: 6px; }
+.meta-banner code { font: var(--t-mono); background: var(--bp-white); padding: 2px 6px; border-radius: var(--r-xs); color: var(--bp-green-600); }
+.meta-banner .specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.meta-banner .specs div { background: var(--bp-white); padding: 10px 12px; border-radius: var(--r-sm); font: var(--t-caption); border: 1px solid var(--bp-ink-100); }
+.meta-banner .specs b {
+  display: block; font: var(--t-label);
+  letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+  color: var(--bp-ink-500);
+  margin-bottom: 2px;
+}
+
+.desktop {
+  background: var(--bp-white);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: clip;
+}
+
+/* === PROTO-NAV (dev dropdown) ================================ */
+.proto-nav {
+  background: var(--bp-ink-800); color: var(--bp-white);
+  padding: 14px 32px;
+  display: flex; align-items: center; gap: 16px;
+  font: var(--t-label); letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--bp-ink-700);
+}
+.proto-nav .label { color: rgba(255,255,255,.7); text-transform: none; letter-spacing: 0; font: var(--t-caption); font-family: var(--f-label); }
+.proto-nav .label b { color: var(--bp-green-300); font-weight: 700; }
+.proto-nav select {
+  background: var(--bp-ink-700); color: var(--bp-white);
+  border: 1px solid var(--bp-ink-600);
+  border-radius: var(--r-sm);
+  padding: 9px 14px;
+  font: var(--t-caption); font-family: var(--f-label);
+  cursor: pointer;
+  flex: 1;
+  max-width: 480px;
+  text-transform: none;
+}
+.proto-nav select:hover,
+.proto-nav select:focus { outline: none; border-color: var(--bp-green-500); }
+.proto-nav .current-tag {
+  background: var(--bp-green-500); color: var(--bp-white);
+  padding: 5px 12px; border-radius: var(--r-sm);
+  font: var(--t-eyebrow); letter-spacing: var(--ls-eyebrow-wide);
+  text-transform: uppercase;
+}
+
+/* === STICKY HEADER (per preview/header.html) ================== */
+.sticky-header {
+  background: var(--bp-white);
+  border-bottom: 1px solid var(--bp-ink-100);
+  padding: 16px 32px;
+  display: flex; flex-direction: column; gap: 14px;
+  position: relative;
+}
+.sticky-header .top {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  font: 700 24px/1 var(--f-display);
+  letter-spacing: -.6px;
+  color: var(--bp-ink-700);
+}
+.logo .dot {
+  width: 5px; height: 5px;
+  background: var(--bp-green-500);
+  border-radius: 999px;
+  transform: translateY(-1px);
+}
+.util-nav {
+  display: flex; gap: 28px; align-items: center;
+  font: 500 13px/1 var(--f-display);
+  color: var(--bp-ink-600);
+}
+.util-nav .item {
+  display: inline-flex; gap: 6px; align-items: center;
+  color: var(--bp-ink-600); text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.util-nav .item:hover { color: var(--bp-green-600); }
+.util-nav svg { width: 14px; height: 14px; }
+.util-nav .ai {
+  background: var(--bp-green-500); color: var(--bp-white);
+  padding: 8px 16px; border-radius: var(--r-sm);
+  display: inline-flex; gap: 6px; align-items: center;
+  font: 600 13px/1 var(--f-display);
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.util-nav .ai:hover { background: var(--bp-green-600); }
+.util-nav .pl {
+  width: 32px; height: 32px; border-radius: 999px;
+  background: var(--bp-white); border: 1px solid var(--bp-ink-100);
+  display: grid; place-items: center;
+  font: 700 11px/1 var(--f-label);
+  color: var(--bp-ink-600);
+}
+.main-nav {
+  display: flex; gap: 28px;
+  font: 600 14px/1 var(--f-display);
+}
+.main-nav a {
+  color: var(--bp-ink-700); text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.main-nav a:hover { color: var(--bp-green-600); }
+.main-nav a.is-active { color: var(--bp-green-600); }
+
+/* === DS Tags (per preview/tags-badges.html) =================== */
+.tag {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 5px 11px; border-radius: var(--r-sm);
+  border: 1px solid var(--bp-ink-200);
+  background: var(--bp-white);
+  font: 700 11px/1 var(--f-label);
+  letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+  color: var(--bp-ink-500);
+}
+.tag::after {
+  content: ""; width: 3px; height: 3px;
+  background: var(--bp-ink-500);
+}
+.tag.is-green { color: var(--bp-green-600); }
+.tag.is-green::after { background: var(--bp-green-500); }
+.tag.is-dark {
+  color: var(--bp-white); background: var(--bp-ink-700);
+  border-color: transparent;
+}
+.tag.is-dark::after { background: var(--bp-green-300); }
+
+/* === DS Buttons (per preview/buttons-variants.html) =========== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 22px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  font: 700 14px/1 var(--f-display);
+  letter-spacing: -.16px;
+  cursor: pointer; text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--bp-green-500); color: var(--bp-white); }
+.btn-primary:hover { background: var(--bp-green-600); }
+.btn-secondary { background: var(--bp-ink-700); color: var(--bp-white); }
+.btn-secondary:hover { background: var(--bp-ink-800); }
+.btn-outline {
+  background: var(--bp-white); color: var(--bp-green-600);
+  border-color: var(--bp-green-500);
+}
+.btn-outline:hover { background: var(--bp-green-50); }
+.btn-ghost { background: transparent; color: var(--bp-ink-700); }
+.btn-ghost:hover { background: var(--bp-ink-50); }
+.btn-on-dark { background: var(--bp-white); color: var(--bp-green-600); }
+.btn-on-dark:hover { background: var(--bp-green-50); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 13px; }
+.btn-lg { height: 56px; padding: 0 32px; font-size: 16px; }
+
+/* === HERO ===================================================== */
+.hero {
+  padding: 96px 80px 80px;
+  border-bottom: 1px solid var(--bp-ink-100);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero-content { display: flex; flex-direction: column; }
+.hero .tag { align-self: flex-start; margin-bottom: 24px; }
+.hero h1 {
+  font: var(--t-display-1);
+  letter-spacing: var(--ls-display-tight);
+  color: var(--bp-ink-700);
+  margin-bottom: 28px;
+}
+.hero .lede {
+  font: var(--t-body-lg);
+  letter-spacing: var(--ls-body-tight);
+  color: var(--bp-ink-500);
+  margin-bottom: 36px;
+  max-width: 540px;
+}
+.cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.hero-illustration {
+  position: relative;
+  background: var(--bp-ink-50);
+  border-radius: var(--r-lg);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.hero-illustration::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(101, 179, 46, 0.12) 0%, transparent 50%),
+              radial-gradient(circle at 70% 70%, rgba(101, 179, 46, 0.08) 0%, transparent 50%);
+}
+.hero-illustration .illustration-label {
+  position: absolute; top: 16px; left: 16px;
+  font: var(--t-label); letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+  color: var(--bp-ink-500);
+  background: var(--bp-white);
+  padding: 6px 12px; border-radius: var(--r-sm);
+}
+
+/* === BREADCRUMB =============================================== */
+.breadcrumb-section {
+  padding: 20px 80px;
+  font: var(--t-caption);
+  color: var(--bp-ink-500);
+  background: var(--bp-ink-25);
+  border-bottom: 1px solid var(--bp-ink-100);
+  display: flex; align-items: center; gap: 12px;
+}
+.breadcrumb-section span.sep { color: var(--bp-ink-400); }
+.breadcrumb-section b { color: var(--bp-ink-700); font-weight: 600; }
+.breadcrumb-section .tag { margin-left: auto; }
+
+/* === SECTIONS ================================================= */
+section {
+  padding: 96px 80px;
+  border-bottom: 1px solid var(--bp-ink-100);
+  background: var(--bp-white);
+}
+section.alt-bg { background: var(--bp-ink-25); }
+section .section-eyebrow {
+  font: var(--t-eyebrow);
+  letter-spacing: var(--ls-eyebrow-wide);
+  text-transform: uppercase;
+  color: var(--bp-green-500);
+  margin-bottom: 16px;
+  display: block;
+}
+section h2 {
+  font: var(--t-h1);
+  letter-spacing: var(--ls-display-tight);
+  color: var(--bp-ink-700);
+  margin-bottom: 28px;
+  max-width: 920px;
+  text-wrap: pretty;
+}
+section h3 {
+  font: var(--t-h3);
+  letter-spacing: var(--ls-body-tight);
+  color: var(--bp-ink-700);
+  margin: 28px 0 12px;
+}
+section p {
+  font: var(--t-body-lg);
+  letter-spacing: var(--ls-body-tight);
+  color: var(--bp-ink-500);
+  margin-bottom: 16px;
+  max-width: 860px;
+}
+
+/* === TL;DR ==================================================== */
+.tldr { background: var(--bp-ink-25); }
+.tldr-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.tldr-animation {
+  position: relative;
+  background: var(--bp-ink-700);
+  border-radius: var(--r-lg);
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+.tldr-animation .play-icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  border: 2px solid var(--bp-green-500);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 2;
+}
+.tldr-animation .play-icon::after {
+  content: "";
+  width: 0; height: 0;
+  border-left: 20px solid var(--bp-green-500);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  margin-left: 5px;
+}
+.tldr-animation .anim-label {
+  position: absolute; bottom: 16px; left: 16px;
+  font: var(--t-label); letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+  background: rgba(0,0,0,.4);
+  padding: 6px 12px; border-radius: var(--r-sm);
+}
+.tldr-animation .anim-dots {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(101, 179, 46, 0.25) 0%, transparent 30%),
+    radial-gradient(circle at 70% 60%, rgba(101, 179, 46, 0.18) 0%, transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(101, 179, 46, 0.12) 0%, transparent 30%);
+}
+.tldr-box .tag { margin-bottom: 24px; }
+.tldr-box h2 {
+  font: var(--t-h1);
+  letter-spacing: var(--ls-display-tight);
+  color: var(--bp-ink-700);
+  margin-bottom: 32px;
+}
+.tldr-box ul { list-style: none; padding: 0; }
+.tldr-box li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 24px;
+  font: var(--t-body);
+  color: var(--bp-ink-500);
+}
+.tldr-box li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 6px;
+  width: 10px; height: 10px;
+  background: var(--bp-green-500);
+  border-radius: var(--r-sm);
+}
+.tldr-box li b,
+.tldr-box li strong {
+  display: block;
+  color: var(--bp-ink-700);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* === CARDS GRID (Wyzwania) – flat, hover shadow + ty(-2px) === */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.card {
+  background: var(--bp-white);
+  border: 1px solid var(--bp-ink-100);
+  padding: 28px;
+  border-radius: var(--r-md);
+  transition: box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.card .num {
+  font: var(--t-display-2);
+  letter-spacing: var(--ls-display-tight);
+  color: var(--bp-green-500);
+  margin-bottom: 12px;
+}
+.card h4 {
+  font: var(--t-h4);
+  letter-spacing: var(--ls-body-tight);
+  color: var(--bp-ink-700);
+  margin-bottom: 12px;
+}
+.card p {
+  font: var(--t-body);
+  color: var(--bp-ink-500);
+  margin-bottom: 0;
+}
+.card .what {
+  margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--bp-ink-100);
+  font: var(--t-label);
+  letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+  color: var(--bp-green-600);
+}
+
+/* === PRODUCT TILES – image 4:3 + 24px content =============== */
+.product-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.tile {
+  background: var(--bp-white);
+  border: 1px solid var(--bp-ink-100);
+  border-radius: var(--r-sm);
+  text-decoration: none; color: inherit;
+  transition: box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.tile:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.tile .img-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--bp-ink-50) 0%, var(--bp-ink-100) 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bp-ink-400);
+  font: var(--t-mono);
+  position: relative; overflow: hidden;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.tile:hover .img-placeholder { transform: scale(1.03); }
+.tile .img-placeholder::before {
+  content: ""; position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%; height: 50%;
+  border: 1.5px dashed var(--bp-green-500);
+  border-radius: var(--r-sm);
+  opacity: 0.4;
+}
+.tile-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+.tile h5 {
+  font: var(--t-h4);
+  color: var(--bp-ink-700);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.tile:hover h5 { color: var(--bp-green-600); }
+.tile .tile-meta {
+  font: var(--t-mono);
+  color: var(--bp-ink-500);
+  margin-top: 4px;
+}
+
+/* === PPWR SECTION – lightgreen accent ======================= */
+.ppwr-section {
+  background: linear-gradient(135deg, var(--bp-green-50) 0%, var(--bp-white) 100%);
+  border-left: 6px solid var(--bp-green-500);
+}
+.regulations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 36px 0;
+}
+.reg-pill {
+  background: var(--bp-white);
+  border: 1px solid var(--bp-ink-100);
+  border-left: 3px solid var(--bp-green-500);
+  padding: 20px; border-radius: var(--r-sm);
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+.reg-pill:hover { box-shadow: var(--shadow-md); }
+.reg-pill .article-tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--bp-green-500); color: var(--bp-white);
+  padding: 5px 12px; border-radius: var(--r-sm);
+  font: var(--t-eyebrow);
+  letter-spacing: var(--ls-eyebrow-wide);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.reg-pill p {
+  font: var(--t-body-sm);
+  color: var(--bp-ink-500);
+  margin: 0;
+}
+
+.ppwr-cta-box {
+  background: var(--bp-white);
+  border: 1px solid var(--bp-ink-100);
+  border-left: 3px solid var(--bp-green-500);
+  padding: 32px;
+  border-radius: var(--r-sm);
+  margin-top: 32px;
+}
+.ppwr-cta-box h3 {
+  font: var(--t-h3);
+  color: var(--bp-ink-700);
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.ppwr-cta-box ol { padding-left: 22px; margin-bottom: 0; }
+.ppwr-cta-box li {
+  font: var(--t-body);
+  color: var(--bp-ink-500);
+  margin-bottom: 14px;
+  line-height: 26px;
+}
+.ppwr-cta-box li b { color: var(--bp-ink-700); font-weight: 700; }
+.ppwr-cta-box a {
+  color: var(--bp-green-600);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--bp-green-500);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.ppwr-cta-box a:hover { color: var(--bp-green-700); }
+
+blockquote {
+  border-left: 3px solid var(--bp-green-500);
+  padding: 28px 0 28px 32px;
+  margin: 36px 0;
+  font: 500 24px/1.4 var(--f-display);
+  letter-spacing: var(--ls-body-tight);
+  color: var(--bp-ink-700);
+  max-width: 860px;
+}
+blockquote cite {
+  display: block; margin-top: 18px;
+  font: var(--t-label); letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+  color: var(--bp-ink-500);
+  font-style: normal;
+}
+
+/* === CASE STUDY placeholder ================================== */
+.case-placeholder {
+  background: var(--bp-white);
+  border: 2px dashed var(--bp-danger);
+  padding: 32px;
+  border-radius: var(--r-sm);
+  position: relative;
+  margin-top: 20px;
+}
+.case-placeholder::before {
+  content: "PLACEHOLDER – UZUPEŁNIĆ PO AD3";
+  position: absolute; top: -12px; left: 24px;
+  background: var(--bp-danger); color: var(--bp-white);
+  padding: 5px 12px; border-radius: var(--r-sm);
+  font: 700 10px/1 var(--f-label);
+  letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase;
+}
+.case-placeholder h4 {
+  font: var(--t-h4);
+  color: var(--bp-ink-700);
+  margin-bottom: 16px;
+}
+.case-placeholder p {
+  font: var(--t-body-sm);
+  color: var(--bp-ink-500);
+  margin-bottom: 14px;
+}
+.case-placeholder ul { padding-left: 22px; }
+.case-placeholder li {
+  font: var(--t-body-sm);
+  color: var(--bp-ink-500);
+  margin-bottom: 10px;
+}
+.case-placeholder li b { color: var(--bp-ink-700); font-weight: 700; }
+
+/* === Referencje / wdrożenia (v7 – zastępują fikcyjne case-placeholder) === */
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 32px; }
+.ref-card { background: var(--bp-white); border: 1px solid var(--bp-ink-100); border-left: 3px solid var(--bp-green-500); padding: 24px; border-radius: var(--r-md); }
+.ref-card .ref-name { font: var(--t-h4); color: var(--bp-ink-700); margin-bottom: 8px; }
+.ref-card .ref-meta { font: var(--t-mono); color: var(--bp-green-700); margin-bottom: 6px; }
+.ref-card .ref-desc { font: var(--t-body-sm); color: var(--bp-ink-500); margin: 0; }
+.ref-note { margin-top: 24px; font: var(--t-body); color: var(--bp-ink-500); }
+.ref-note a { color: var(--bp-green-600); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--bp-green-500); }
+
+/* === MID CTA – green primary banner ========================= */
+.mid-cta-box {
+  background: var(--bp-green-500); color: var(--bp-white);
+  padding: 48px; border-radius: var(--r-lg);
+  text-align: center; margin: 32px 0;
+}
+.mid-cta-box h3 {
+  font: var(--t-h2);
+  letter-spacing: var(--ls-display-tight);
+  color: var(--bp-white);
+  margin-bottom: 14px;
+}
+.mid-cta-box p {
+  color: rgba(255,255,255,.95);
+  max-width: 640px;
+  margin: 0 auto 24px;
+  font: var(--t-body-lg);
+}
+
+/* === POOLING – green→lightgreen gradient ==================== */
+.pooling-highlight {
+  background: linear-gradient(135deg, var(--bp-green-500) 0%, var(--bp-green-300) 100%);
+  color: var(--bp-white);
+  padding: 40px; border-radius: var(--r-lg);
+  margin: 8px 0;
+}
+.pooling-highlight h3 {
+  font: var(--t-h3);
+  letter-spacing: var(--ls-body-tight);
+  color: var(--bp-white);
+  margin-bottom: 14px;
+}
+.pooling-highlight p {
+  color: rgba(255,255,255,.95);
+  margin-bottom: 16px;
+  font: var(--t-body-lg);
+}
+.pooling-highlight ul { padding-left: 24px; margin: 18px 0; }
+.pooling-highlight ul li {
+  color: rgba(255,255,255,.95);
+  margin-bottom: 8px;
+  font: var(--t-body);
+}
+
+/* === RELATED CARDS ========================================== */
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+.related-tile {
+  background: var(--bp-white);
+  border: 1px solid var(--bp-ink-100);
+  padding: 24px; border-radius: var(--r-md);
+  text-decoration: none; color: inherit;
+  transition: box-shadow var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+}
+.related-tile:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.related-tile h5 {
+  font: var(--t-h4);
+  color: var(--bp-ink-700);
+  margin-bottom: 10px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.related-tile:hover h5 { color: var(--bp-green-600); }
+.related-tile p {
+  font: var(--t-body-sm);
+  color: var(--bp-ink-500);
+  margin: 0;
+}
+
+/* === FAQ – DS Accordion ===================================== */
+.faq-list { max-width: 920px; margin-top: 16px; }
+details {
+  background: transparent;
+  border-bottom: 1px solid var(--bp-ink-100);
+}
+details summary {
+  padding: 24px 0;
+  cursor: pointer;
+  font: var(--t-h4);
+  color: var(--bp-ink-700);
+  list-style: none;
+  position: relative;
+  padding-right: 40px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+details summary:hover { color: var(--bp-green-600); }
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 50%;
+  width: 20px; height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2365b32e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-size: contain; background-repeat: no-repeat;
+  transform: translateY(-50%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+details[open] summary::after { transform: translateY(-50%) rotate(180deg); }
+details > p {
+  padding: 0 0 24px;
+  font: var(--t-body);
+  color: var(--bp-ink-500);
+  max-width: 100%;
+}
+
+/* === END CTA – dark footer ================================== */
+.end-cta {
+  background: var(--bp-ink-800);
+  color: var(--bp-white);
+  padding: 96px 80px;
+  text-align: center;
+}
+.end-cta-content { max-width: 760px; margin: 0 auto; }
+.end-cta .tag {
+  margin: 0 auto 24px;
+  background: transparent;
+  border-color: rgba(255,255,255,.2);
+  color: var(--bp-green-200);
+}
+.end-cta .tag::after { background: var(--bp-green-300); }
+.end-cta h2 {
+  font: var(--t-h1);
+  letter-spacing: var(--ls-display-tight);
+  color: var(--bp-white);
+  margin: 0 auto 24px;
+}
+.end-cta p {
+  color: rgba(255,255,255,.75);
+  margin: 0 auto 28px;
+  max-width: 680px;
+  font: var(--t-body-lg);
+}
+.end-cta ul {
+  list-style: none;
+  max-width: 520px;
+  margin: 0 auto 32px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+.end-cta ul li {
+  padding: 6px 0;
+  color: rgba(255,255,255,.9);
+  font: var(--t-body);
+  position: relative;
+  padding-left: 26px;
+}
+.end-cta ul li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 13px;
+  width: 14px; height: 8px;
+  border-left: 2px solid var(--bp-green-500);
+  border-bottom: 2px solid var(--bp-green-500);
+  transform: rotate(-45deg);
+}
+
+/* === Legacy: .pooling-box (2-col z ikoną) – używane w makietach 02, 08, 09 */
+.pooling-box {
+  background: var(--bp-ink-25);
+  border: 1px solid var(--bp-ink-100);
+  border-left: 3px solid var(--bp-green-500);
+  padding: 28px;
+  border-radius: var(--r-sm);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.pooling-box .pooling-icon {
+  font-size: 36px;
+  line-height: 1;
+  color: var(--bp-green-500);
+}
+.pooling-box p {
+  font: var(--t-body);
+  color: var(--bp-ink-500);
+  margin-bottom: 16px;
+}
+.pooling-box .btn-secondary { margin-top: 8px; }
+
+/* === Legacy: .pill markers w meta-banner / breadcrumb / card-meta === */
+.pill, .pill.compliance, .pill.pain, .pill.rebrand, .pill.new, .pill.mixed {
+  display: inline-flex; align-items: center;
+  padding: 3px 8px; border-radius: var(--r-xs);
+  font: 600 11px/1.4 var(--f-label);
+  letter-spacing: 0.3px;
+  background: var(--bp-ink-50);
+  color: var(--bp-ink-600);
+  text-transform: uppercase;
+}
+.pill.compliance { background: var(--bp-success-bg); color: var(--bp-success); }
+.pill.pain { background: var(--bp-danger-bg); color: var(--bp-danger); }
+.pill.rebrand { background: var(--bp-green-50); color: var(--bp-green-700); }
+.pill.new { background: var(--bp-info-bg); color: var(--bp-info); }
+.pill.mixed { background: var(--bp-warning-bg); color: var(--bp-warning); }
+
+/* === Card .meta – pills w karcie === */
+.card .meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* === Tag dot suffix override dla niektórych legacy tags === */
+.breadcrumb-section .tag.new,
+.breadcrumb-section .tag.rebrand {
+  background: transparent;
+  border: 1px solid var(--bp-ink-200);
+  color: var(--bp-green-600);
+}
+.breadcrumb-section .tag.new::after,
+.breadcrumb-section .tag.rebrand::after {
+  background: var(--bp-green-500);
+}
+
+/* === Legacy: .scope-grid w PPWR sections === */
+.scope-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 18px; margin: 24px 0;
+}
+.scope-col {
+  padding: 22px; border-radius: var(--r-sm);
+}
+.scope-col.included {
+  background: var(--bp-danger-bg);
+  border-left: 3px solid var(--bp-danger);
+}
+.scope-col.excluded {
+  background: var(--bp-success-bg);
+  border-left: 3px solid var(--bp-success);
+}
+.scope-col h4 {
+  font: var(--t-h4); margin-bottom: 12px;
+}
+.scope-col.included h4 { color: var(--bp-danger); }
+.scope-col.excluded h4 { color: var(--bp-success); }
+.scope-col ul { padding-left: 20px; margin: 0; }
+.scope-col li {
+  font: var(--t-body-sm); color: var(--bp-ink-600);
+  margin-bottom: 8px; line-height: 22px;
+}
+.scope-col li b { color: var(--bp-ink-700); }
+
+
+.tile.is-featured {
+  border-color: var(--bp-green-500);
+  border-width: 2px;
+  position: relative;
+}
+.tile.is-featured::before {
+  content: '★ POLECANY';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--bp-green-500);
+  color: var(--bp-white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: var(--r-xs);
+  z-index: 2;
+}
+.tile-meta.is-featured-note {
+  color: var(--bp-green-700);
+  font-weight: 600;
+}
+
+/* ============================================================
+   v8 – wspólne komponenty (wstawiane na końcu bloku stylów)
+   Używa wyłącznie tokenów z design-system/colors_and_type.css.
+   ============================================================ */
+
+/* === KOSZT PPWR – zielona sekcja 2-kol (wzorzec LP /ppwr/) ==== */
+.koszt-section {
+  background: var(--bp-green-500);
+  border-bottom: 1px solid var(--bp-ink-100);
+  padding: 80px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.koszt-content .section-eyebrow { color: var(--bp-white); opacity: .9; }
+.koszt-content h2 {
+  font: var(--t-h1);
+  letter-spacing: var(--ls-display-tight);
+  color: var(--bp-white);
+  margin-bottom: 20px;
+  max-width: 520px;
+}
+.koszt-content p {
+  font: var(--t-body-lg);
+  color: rgba(255,255,255,.92);
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+.koszt-illustration {
+  position: relative;
+  background: rgba(255,255,255,.14);
+  border-radius: var(--r-lg);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.koszt-illustration .illustration-label {
+  font: var(--t-label); letter-spacing: var(--ls-label-wide);
+  text-transform: uppercase; color: var(--bp-white);
+  background: rgba(0,0,0,.22); padding: 6px 12px; border-radius: var(--r-sm);
+}
+
+/* === FORMULARZ CTA – sekcja KONTAKT ============================ */
+.form-cta { background: var(--bp-ink-800); color: var(--bp-white); padding: 96px 80px; }
+.form-cta-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: start; max-width: var(--maxw); margin: 0 auto;
+}
+.form-cta .section-eyebrow { color: var(--bp-green-300); }
+.form-cta h2 {
+  font: var(--t-h1); letter-spacing: var(--ls-display-tight);
+  color: var(--bp-white); margin-bottom: 28px; max-width: 460px;
+}
+.form-cta ul { list-style: none; display: grid; gap: 14px; padding: 0; }
+.form-cta ul li {
+  position: relative; padding-left: 28px;
+  color: rgba(255,255,255,.9); font: var(--t-body);
+}
+.form-cta ul li::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 14px; height: 8px;
+  border-left: 2px solid var(--bp-green-500);
+  border-bottom: 2px solid var(--bp-green-500);
+  transform: rotate(-45deg);
+}
+.form-card {
+  background: var(--bp-white); border-radius: var(--r-lg);
+  padding: 40px; box-shadow: var(--shadow-lg);
+}
+.form-card h3 { font: var(--t-h3); color: var(--bp-ink-700); margin-bottom: 24px; }
+.form-field { margin-bottom: 18px; }
+.form-field label {
+  display: block; font: var(--t-label);
+  letter-spacing: var(--ls-label-wide); text-transform: uppercase;
+  color: var(--bp-ink-600); margin-bottom: 8px;
+}
+.form-field input, .form-field select {
+  width: 100%; height: 48px; padding: 0 14px;
+  border: 1px solid var(--bp-ink-200); border-radius: var(--r-sm);
+  font: var(--t-body); color: var(--bp-ink-700); background: var(--bp-white);
+}
+.form-field input:focus, .form-field select:focus {
+  outline: none; border-color: var(--bp-green-500); box-shadow: var(--focus-ring);
+}
+.form-card .btn { width: 100%; margin-top: 8px; }
+.form-consent { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 20px; cursor: pointer; }
+.form-consent input { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 2px; accent-color: var(--bp-green-600); }
+.form-consent span { font: var(--t-caption); color: var(--bp-ink-500); }
+.form-consent a { color: var(--bp-green-600); text-decoration: underline; }
+
+/* === KARUZELA WDROŻEŃ – 4 realne case study (AD17) =========== */
+.case-carousel-wrap { margin-top: 32px; }
+.case-carousel {
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(300px, 340px);
+  gap: 24px; overflow-x: auto;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding-bottom: 14px;
+}
+.case-carousel::-webkit-scrollbar { height: 8px; }
+.case-carousel::-webkit-scrollbar-track { background: var(--bp-ink-100); border-radius: var(--r-full); }
+.case-carousel::-webkit-scrollbar-thumb { background: var(--bp-ink-300); border-radius: var(--r-full); }
+.case-slide {
+  scroll-snap-align: start;
+  background: var(--bp-white); border: 1px solid var(--bp-ink-100);
+  border-left: 3px solid var(--bp-green-500);
+  padding: 28px; border-radius: var(--r-md);
+  display: flex; flex-direction: column;
+}
+.case-slide .case-name { font: var(--t-h4); color: var(--bp-ink-700); margin-bottom: 8px; }
+.case-slide .case-meta { font: var(--t-mono); color: var(--bp-green-700); margin-bottom: 12px; }
+.case-slide .case-desc { font: var(--t-body-sm); color: var(--bp-ink-500); margin: 0; }
+.case-nav { display: flex; gap: 8px; margin-top: 18px; }
+.case-nav button {
+  width: 44px; height: 44px; border-radius: var(--r-full);
+  border: 1px solid var(--bp-ink-200); background: var(--bp-white);
+  color: var(--bp-ink-700); cursor: pointer; font-size: 20px; line-height: 1;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.case-nav button:hover { border-color: var(--bp-green-500); color: var(--bp-green-600); }
+
+
+/* ============================================================
+   v10 – LAYOUTY wg projektu graficznego (sticky / slider / scroll-poziomy)
+   Mechaniki wykonalne w CSS; pełny pin/scroll-jacking = dev TYPO3 (GSAP).
+   ============================================================ */
+
+/* eyebrow-pill jako nagłówek sekcji (wzorzec z projektu) */
+section > .tag, .ppwr-section > .tag { margin-bottom: 20px; }
+
+/* === SPLIT 2-kol: lewa sticky / prawa przewijana (węższa) (Wyzwania, FAQ) === */
+.split { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 700px); gap: 72px; align-items: start; }
+.split-head { position: sticky; top: 48px; align-self: start; }
+.split-head .tag { margin-bottom: 18px; }
+.split-head h2 { margin-bottom: 16px; }
+.split-head .split-lead { font: var(--t-body); color: var(--bp-ink-500); margin: 0; max-width: 340px; }
+.split-head .sticky-hint { margin-top: 22px; font: var(--t-mono); color: var(--bp-ink-400); }
+
+/* === WYZWANIA – karty z osadzoną mini-kartą produktu === */
+.challenge-list { display: flex; flex-direction: column; gap: 24px; }
+.challenge-card { background: var(--bp-white); border: 1px solid var(--bp-ink-100); border-radius: var(--r-lg); padding: 36px 40px; transition: box-shadow var(--dur-base) var(--ease-out); }
+.challenge-card:hover { box-shadow: var(--shadow-md); }
+.challenge-card .challenge-num { font: var(--t-display-2); color: var(--bp-green-500); line-height: 1; margin-bottom: 10px; }
+.challenge-card h4 { font: var(--t-h3); color: var(--bp-ink-700); margin-bottom: 12px; }
+.challenge-card > p { font: var(--t-body); color: var(--bp-ink-500); margin-bottom: 24px; max-width: 640px; }
+.challenge-product { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; border-top: 1px solid var(--bp-ink-100); padding-top: 24px; }
+.challenge-product .cp-thumb { aspect-ratio: 4/3; border-radius: var(--r-sm); background: linear-gradient(135deg, var(--bp-ink-50), var(--bp-ink-100)); display: flex; align-items: center; justify-content: center; font: var(--t-mono); color: var(--bp-ink-400); text-align: center; padding: 6px; }
+.challenge-product .cp-name { font: var(--t-h4); color: var(--bp-ink-700); }
+.challenge-product .cp-dim { font: var(--t-mono); color: var(--bp-ink-500); margin: 4px 0 10px; }
+.challenge-product a { font: var(--t-label); letter-spacing: var(--ls-label-wide); text-transform: uppercase; color: var(--bp-green-600); text-decoration: none; }
+.challenge-product a:hover { color: var(--bp-green-700); }
+
+/* === PRODUKTY – lewa (nagłówek + render) sticky i wyśrodkowana pionowo / prawa lista === */
+.product-showcase { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: start; }
+/* start: w naturalnym flow (wyrównane do góry); po przewinięciu – sticky i wyśrodkowane pionowo */
+.ps-visual { position: sticky; top: calc(50vh - 300px); display: flex; flex-direction: column; gap: 24px; }
+.ps-visual > .tag { align-self: flex-start; }
+.ps-visual > h2 { margin: 0; }
+.ps-stage { aspect-ratio: 4/3; border-radius: var(--r-lg); background: var(--bp-ink-25); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+.ps-stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 35%, rgba(101,179,46,.10), transparent 55%); }
+.ps-stage .ps-render { font: var(--t-h3); color: var(--bp-ink-400); position: relative; z-index: 1; transition: opacity var(--dur-base) var(--ease-out); text-align: center; padding: 24px; }
+.ps-sq { position: absolute; width: 64px; height: 64px; }
+.ps-sq.a { top: 0; left: 0; background: var(--bp-green-500); }
+.ps-sq.b { bottom: 0; right: 0; background: var(--bp-green-200); }
+.ps-list { display: flex; flex-direction: column; gap: 14px; }
+.ps-item { display: block; text-decoration: none; color: inherit; background: var(--bp-white); border: 1px solid var(--bp-ink-100); border-radius: var(--r-md); padding: 24px 28px; transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); opacity: .55; }
+.ps-item:hover { opacity: 1; }
+.ps-item.is-active { opacity: 1; border-color: var(--bp-green-500); box-shadow: var(--shadow-md); }
+.ps-item h5 { font: var(--t-h3); color: var(--bp-ink-700); margin-bottom: 4px; }
+.ps-item .ps-note { font: var(--t-body-sm); color: var(--bp-ink-500); margin-bottom: 16px; }
+.ps-item .ps-cta { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: var(--r-sm); background: var(--bp-green-500); color: var(--bp-white); font: 700 13px/1 var(--f-display); }
+.ps-item:not(.is-active) .ps-cta { background: var(--bp-white); color: var(--bp-green-600); border: 1px solid var(--bp-ink-200); }
+
+/* === PPWR – slider kart-„teczek" + nagłówek 2-kol === */
+.ppwr-header { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 12px; }
+.ppwr-header h2 { margin: 0; }
+.ppwr-header p { margin: 0; }
+.article-slider-wrap { margin-top: 28px; }
+.article-slider-nav { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 18px; }
+.article-slider-nav button { width: 44px; height: 44px; border-radius: var(--r-full); border: 1px solid var(--bp-ink-200); background: var(--bp-white); color: var(--bp-ink-700); cursor: pointer; font-size: 18px; }
+.article-slider-nav button:hover { border-color: var(--bp-green-500); color: var(--bp-green-600); }
+.article-slider { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 340px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 14px; }
+.article-card { scroll-snap-align: start; background: var(--bp-white); border: 1px solid var(--bp-ink-100); border-radius: 0 var(--r-md) var(--r-md) var(--r-md); padding: 28px; position: relative; margin-top: 18px; }
+.article-card::before { content: ""; position: absolute; top: -18px; left: -1px; width: 120px; height: 18px; background: var(--bp-white); border: 1px solid var(--bp-ink-100); border-bottom: none; border-radius: var(--r-md) var(--r-md) 0 0; }
+.article-card .article-tag { position: relative; z-index: 1; }
+.article-card .art-divider { border: none; border-top: 1px dashed var(--bp-ink-200); margin: 16px 0; }
+.article-card p { font: var(--t-body-sm); color: var(--bp-ink-500); margin: 0; }
+
+/* === CO MOŻESZ ZROBIĆ + CYTAT – ciemna sekcja, kroki w poziomie === */
+.action-section { background: var(--bp-ink-800); color: var(--bp-white); position: relative; overflow: hidden; padding: 96px 80px; }
+.action-section::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 18% 25%, rgba(101,179,46,.20), transparent 30%), radial-gradient(circle at 72% 60%, rgba(101,179,46,.14), transparent 28%); animation: actiondrift 18s ease-in-out infinite alternate; }
+@keyframes actiondrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-30px,18px,0); } }
+.action-head { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-bottom: 48px; }
+.action-head h2 { font: var(--t-h1); letter-spacing: var(--ls-display-tight); color: var(--bp-white); margin: 0; }
+.action-quote { position: relative; }
+.action-quote .qmark { font: 700 64px/1 var(--f-display); color: var(--bp-green-300); display: block; margin-bottom: 8px; }
+.action-quote blockquote { border: none; padding: 0; margin: 0; max-width: 520px; font: 500 22px/1.45 var(--f-display); color: var(--bp-white); }
+.action-quote cite { display: block; margin-top: 18px; font: var(--t-label); letter-spacing: var(--ls-label-wide); text-transform: uppercase; color: rgba(255,255,255,.6); font-style: normal; }
+.action-steps { position: relative; z-index: 1; display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: var(--r-lg); }
+.action-step { flex: 0 0 340px; scroll-snap-align: start; background: rgba(255,255,255,.05); border-right: 1px solid rgba(255,255,255,.12); padding: 40px; min-height: 240px; transition: flex-basis var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out); }
+.action-step.is-open { flex: 0 0 52%; }
+.action-step:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+.action-step.is-open { background: var(--bp-white); color: var(--bp-ink-700); }
+.action-step .as-num { font: var(--t-display-2); line-height: 1; color: rgba(255,255,255,.35); margin-bottom: 18px; }
+.action-step.is-open .as-num { color: var(--bp-green-500); }
+.action-step h4 { font: var(--t-h3); color: inherit; margin-bottom: 10px; }
+.action-step .as-desc { font: var(--t-body-sm); color: inherit; opacity: .8; margin-bottom: 18px; }
+.action-step .as-link { font: var(--t-label); letter-spacing: var(--ls-label-wide); text-transform: uppercase; color: var(--bp-green-300); text-decoration: none; }
+.action-step.is-open .as-link { color: var(--bp-green-600); }
+.action-step:not(.is-open) h4, .action-step:not(.is-open) .as-desc { color: rgba(255,255,255,.85); }
+.action-hint { position: relative; z-index: 1; margin-top: 16px; font: var(--t-mono); color: rgba(255,255,255,.45); }
+
+/* === CASE – karuzela foto-forward, wyśrodkowana === */
+.case-section-v10 { text-align: center; }
+.case-section-v10 > .tag { margin: 0 auto 20px; }
+.case-section-v10 h2 { margin: 0 auto 16px; }
+.case-section-v10 .case-intro { margin: 0 auto 8px; text-align: center; }
+/* karuzela: duża karta na środku + podgląd sąsiadów po bokach (center snap + peek) */
+.case-carousel.is-photo { display: flex; grid-auto-columns: none; gap: 28px; text-align: left; padding-inline: calc(50% - 340px); }
+.case-slide.is-photo { flex: 0 0 680px; scroll-snap-align: center; padding: 0; border: 1px solid var(--bp-ink-100); border-radius: var(--r-md); overflow: hidden; background: var(--bp-white); }
+.case-slide.is-photo .case-photo { aspect-ratio: 16/10; background: linear-gradient(135deg, var(--bp-ink-100), var(--bp-ink-50)); display: flex; align-items: center; justify-content: center; font: var(--t-mono); color: var(--bp-ink-400); }
+.case-slide.is-photo .case-body { padding: 24px 32px 30px; }
+.case-slide.is-photo .case-name { margin-bottom: 6px; }
+.case-slide.is-photo .case-desc { margin-bottom: 16px; }
+.case-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.case-chip { font: var(--t-mono); color: var(--bp-ink-600); border: 1px solid var(--bp-ink-200); border-radius: var(--r-full); padding: 6px 14px; }
+.case-nav.is-center { justify-content: center; margin-top: 28px; }
+
+/* === RELATED – siatka z ikoną + przycisk === */
+.related-grid-v10 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 32px; }
+.related-card { background: var(--bp-white); border: 1px solid var(--bp-ink-100); border-radius: var(--r-lg); padding: 32px; display: flex; flex-direction: column; }
+.related-card .rc-icon { width: 52px; height: 52px; border: 1px solid var(--bp-ink-200); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; color: var(--bp-green-600); margin-bottom: 20px; }
+.related-card .rc-icon svg { width: 26px; height: 26px; }
+.related-card h5 { font: var(--t-h4); color: var(--bp-ink-700); margin-bottom: 14px; }
+.related-card .rc-divider { border: none; border-top: 1px solid var(--bp-ink-100); margin: 0 0 16px; }
+.related-card p { font: var(--t-body-sm); color: var(--bp-ink-500); margin: 0 0 24px; flex: 1; }
+.related-card .rc-btn { align-self: flex-start; }
+
+/* === FAQ – split 2-kol sticky, prawa kolumna węższa === */
+.faq-split .split { grid-template-columns: minmax(300px, 380px) minmax(0, 640px); }
+.faq-split .split-head { top: 48px; }
+.faq-accordion { max-width: 100%; }
+/* akordeon: ikona +/− zamiast strzałki */
+.faq-accordion details summary::after {
+  content: "+"; background-image: none; width: auto; height: auto;
+  font: 300 30px/1 var(--f-display); color: var(--bp-green-500);
+  right: 2px; transform: translateY(-50%);
+}
+.faq-accordion details[open] summary::after { content: "\2212"; transform: translateY(-50%); background-image: none; }
+
+@media (max-width: 980px) {
+  .split, .product-showcase, .ppwr-header, .action-head { grid-template-columns: 1fr; }
+  .split-head, .ps-visual { position: static; }
+}
+</style>
+
+<style id="bk-style">
+.bk{border-radius:2px;cursor:help;transition:background .12s;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+body.bk-on .bk-green{background:rgba(46,160,67,.16);border-bottom:2px solid rgba(46,160,67,.75);}
+body.bk-on .bk-blue{background:rgba(31,111,235,.15);border-bottom:2px solid rgba(31,111,235,.8);}
+body.bk-on .bk-yellow{background:rgba(210,153,34,.22);border-bottom:2px solid rgba(210,153,34,.9);}
+body.bk-on .bk-red{background:rgba(207,34,46,.15);border-bottom:2px solid rgba(207,34,46,.8);}
+body.bk-on .bk-removed{text-decoration:line-through;text-decoration-color:rgba(207,34,46,.75);}
+#bk-tip{position:fixed;z-index:99999;max-width:440px;background:#0f172a;color:#e5edf5;font:13px/1.5 var(--f-body,Arial,sans-serif);
+ border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:0;display:none;pointer-events:none;overflow:hidden;}
+#bk-tip .bk-h{padding:9px 14px;font-weight:700;font-size:12px;letter-spacing:.02em;color:#fff;}
+#bk-tip.c-green .bk-h{background:#1f7a35;} #bk-tip.c-blue .bk-h{background:#1f5fbf;}
+#bk-tip.c-yellow .bk-h{background:#a97a11;} #bk-tip.c-red .bk-h{background:#b3232f;}
+#bk-tip .bk-b{padding:11px 14px;}
+#bk-tip .bk-row{margin:0 0 9px;} #bk-tip .bk-row:last-child{margin:0;}
+#bk-tip .bk-k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#8aa0b8;margin-bottom:2px;font-weight:700;}
+#bk-tip .bk-v{color:#e9f0f7;} #bk-tip .bk-old{color:#f7b3ba;text-decoration:line-through;text-decoration-color:rgba(247,120,130,.6);}
+#bk-tip .bk-new{color:#bfe6c8;font-weight:600;} #bk-tip a{color:#7fb2ff;word-break:break-all;}
+#bk-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:99998;background:#0f172a;color:#fff;
+ border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:8px 10px 8px 16px;display:flex;align-items:center;gap:12px;font:600 13px/1 Arial,sans-serif;}
+#bk-bar .bk-chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;color:#cdd8e4;}
+#bk-bar .bk-sw{width:13px;height:13px;border-radius:3px;display:inline-block;}
+#bk-bar .sw-green{background:#2ea043;} #bk-bar .sw-blue{background:#1f6feb;} #bk-bar .sw-yellow{background:#d29922;} #bk-bar .sw-red{background:#cf222e;}
+#bk-bar button{border:0;border-radius:999px;padding:7px 14px;font:700 12px Arial,sans-serif;cursor:pointer;background:#1f6feb;color:#fff;}
+#bk-bar button.off{background:#334155;}
+#bk-bar .bk-cnt{color:#8aa0b8;font-weight:700;font-size:12px;}
+</style>
+</head>
+<body class="bp-base">
+<div class="wrap">
+
+
+    <div class="meta-banner">
+      <strong>Makieta v2 – strona #10 – E-commerce, 3PL i fulfillment</strong>
+      URL: <code>/branzowe/e-commerce-3pl-fulfillment/</code> · NOWA STRONA · PRIORYTET #2 PPWR (Art. 29)
+      <div class="specs">
+        <div><b>Klasyfikacja:</b> pain-point #2 (proaktywna)</div>
+        <div><b>Persona:</b> Head of Fulfillment / Operations Manager 3PL e-com</div>
+        <div><b>Primary keyword:</b> opakowania ecommerce (vol 200, KD 0, CPC 70 zł)</div>
+        <div><b>Potencjał 12m:</b> 150–400/m</div>
+      </div>
+    </div>
+
+<div class="desktop">
+
+<div class="proto-nav">
+  <span class="label">Makiety branżowe (<b>10</b>):</span>
+  <select onchange="if(this.value) window.location.href = this.value">
+      <option value="makieta_01_motoryzacja_automotive.html">01 – Motoryzacja i automotive</option>
+      <option value="makieta_02_przetworstwo_zywnosci.html">02 – Przetwórstwo żywności</option>
+      <option value="makieta_03_napoje.html">03 – Sprzedaż i transport na rynku napojów</option>
+      <option value="makieta_04_farmacja_kosmetyki.html">04 – Farmacja i kosmetyki</option>
+      <option value="makieta_05_intralogistyka.html">05 – Intralogistyka i magazyn</option>
+      <option value="makieta_06_logistyka_3pl.html">06 – Logistyka i transport (3PL) [NOWA]</option>
+      <option value="makieta_07_rolnictwo_ogrodnictwo.html">07 – Rolnictwo, ogrodnictwo, owoce-warzywa [REBRAND]</option>
+      <option value="makieta_08_produkcja_przemyslowa.html">08 – Produkcja przemysłowa</option>
+      <option value="makieta_09_handel_fmcg.html">09 – Handel detaliczny i FMCG [REBRAND]</option>
+      <option value="makieta_10_ecommerce_3pl.html" selected>10 – E-commerce, 3PL i fulfillment [NOWA]</option>
+  </select>
+  <span class="current-tag">PROTOTYP</span>
+</div>
+
+<header class="sticky-header">
+  <div class="top">
+    <span class="logo">bekuplast<span class="dot"></span></span>
+    <nav class="util-nav">
+      <a class="item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Wyszukiwarka</a>
+      <a class="item" href="#">Lista ofert</a>
+      <a class="item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Porównanie</a>
+      <a class="ai" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 14.39 8.25 20 9.27l-4 3.9.94 5.49L12 16.27l-4.95 2.39L8 13.17l-4-3.9 5.61-1.02z"/></svg>Zapytaj AI</a>
+      <span class="pl">PL</span>
+    </nav>
+  </div>
+  <nav class="main-nav">
+    <a href="#">Produkty</a>
+    <a href="#" class="is-active">Branże</a>
+    <a href="#">Serwis</a>
+    <a href="#">Aktualności</a>
+    <a href="#">Firma</a>
+    <a href="#">Kontakt z nami</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Opakowania zwrotne dla e-commerce</h1>
+    <p class="lede">Opakowania zwrotne dla e-commerce – składane skrzynki paczkomatowe, totes magazynowe i kuwety na zwroty dla operatorów fulfillmentu i 3PL. Art. 29 PPWR – 40% ponownego użycia do 2030 r.</p>
+    <div class="cta-row">
+      <a href="#kontakt" class="btn btn-primary">Zapytaj eksperta</a>
+      <a href="#" class="btn btn-outline">Przeprowadź audyt PPWR</a>
+    </div>
+  </div>
+  <div class="hero-illustration">
+    <span class="illustration-label">Ilustracja / foto produktów</span>
+  </div>
+</div>
+
+<div class="breadcrumb-section">
+  Strona główna <span>›</span> Rozwiązania branżowe <span>›</span> <b>E-commerce, 3PL i fulfillment</b>
+  <span class="tag">NOWA</span>
+</div>
+
+<section class="tldr">
+  <div class="tldr-grid">
+    <div class="tldr-animation">
+      <div class="anim-dots"></div>
+      <div class="play-icon"></div>
+      <span class="anim-label">▶ Wideo / animacja zapętlona (mute, autoplay) – produkty w cyklu ponownego użycia</span>
+    </div>
+    <div class="tldr-box">
+      <span class="tag is-green">NAJWAŻNIEJSZE</span>
+      <h2>Kluczowe wnioski</h2>
+      <ul>
+        <li><b>Art. 29 PPWR objął e-commerce i 3PL na równi z sieciami handlowymi.</b> Obowiązek dotyczy podmiotów stosujących opakowania transportowe – e-commerce jest objęty wprost (art. 29 ust. 3). Allegro Fulfillment, Amazon Logistics, InPost, DPD czy DHL podlegają mu o tyle, o ile stosują takie opakowania. Cel: 40% ponownego użycia do 2030 r.</li><li><b>Składana skrzynka zwrotna w e-commerce to dziś nisza – wkrótce stanie się standardem.</b> Składane skrzynki (clever move box) redukują objętość po zwrocie do 84%, eliminując puste przebiegi w transporcie.</li><li><b>Paczkomaty InPost to naturalna baza dla RTP (opakowań zwrotnych).</b> Konsument oddaje skrzynkę zwrotną do paczkomatu → kurier zabiera → DC myje → ponowna dystrybucja. Infrastruktura już istnieje.</li><li><b>Gotowa sieć paczkomatów daje Polsce przewagę nad regionem DACH</b> – Niemcy budują opakowania wielokrotnego użytku w e-commerce (Mehrweg) od 2024 r. (piloty Tchibo, Otto, Zalando), ale bez porównywalnej infrastruktury automatów.</li><li><b>Fulfillment center obsługujące 1 mln paczek miesięcznie inwestuje 12–28 mln zł</b> w flotę opakowań wielokrotnego użytku i system zwrotu. Okres zwrotu: 30–42 miesiące.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg">
+  <div class="split">
+    <div class="split-head">
+      <span class="tag">WYZWANIA</span>
+      <h2>Cztery wyzwania e-commerce – i cztery odpowiedzi opakowań zwrotnych</h2>
+      <p class="split-lead">Pokazujemy, jak opakowania zwrotne dla e-commerce ograniczają karton i obsługują zwroty w fulfillmencie.</p>
+      <p class="sticky-hint">↓ przewiń kolejne wyzwania</p>
+    </div>
+    <div class="challenge-list">
+      <div class="challenge-card">
+        <div class="challenge-num">01</div>
+        <h4>Karton jednorazowy dominuje w opakowaniach e-commerce</h4>
+        <p>W typowym polskim fulfillment center obsługującym 1 mln paczek miesięcznie zużywa się rocznie 5–8 mln szt. kartonów jednorazowych i 12–18 ton folii stretch. Koszt utylizacji: 2,8–4,1 mln zł/rok.</p>
+        <div class="challenge-product">
+          <div class="cp-thumb">[Clever Retail Box 4011]</div>
+          <div class="cp-info"><div class="cp-name">Clever Retail Box 4011</div><div class="cp-dim">Skrzynka zwrotna e-commerce + totes · amortyzacja 30–42 mies.</div><a href="#">zobacz produkt →</a></div>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-num">02</div>
+        <h4>Puste przebiegi w transporcie zwrotnym</h4>
+        <p>Zwroty to 8–14% paczek, a opakowanie zwrotne wraca od konsumenta do DC puste. Sztywna skrzynka zajmuje po zwrocie tyle samo miejsca co pełna – składana redukuje objętość do 84%.</p>
+        <div class="challenge-product">
+          <div class="cp-thumb">[Clever move box]</div>
+          <div class="cp-info"><div class="cp-name">Clever move box</div><div class="cp-dim">Redukcja objętości po złożeniu do 84% (dane bekuplast)</div><a href="#">zobacz produkt →</a></div>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-num">03</div>
+        <h4>Art. 29 PPWR – obowiązek po stronie podmiotu stosującego opakowania transportowe</h4>
+        <p>Allegro, InPost, DPD, DHL, FedEx czy kurierzy lokalni podlegają art. 29 o tyle, o ile stosują opakowania transportowe (e-commerce jest objęty wprost). Cel: 40% ponownego użycia opakowań transportowych do 2030 r.</p>
+        <div class="challenge-product">
+          <div class="cp-thumb">[Skrzynki paczkomatowe]</div>
+          <div class="cp-info"><div class="cp-name">Skrzynki paczkomatowe</div><div class="cp-dim">clever move box + totes + palety plastikowe · InPost/Allegro S/M/L</div><a href="#">zobacz produkt →</a></div>
+        </div>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-num">04</div>
+        <h4>Zwroty w e-commerce – kuwety na produkty zwrócone</h4>
+        <p>W polskim e-commerce współczynnik zwrotów wynosi 18–24% w branży modowej i 8–12% w elektronice. Kuwety zwrotne to dziś dla większości operatorów improwizacja.</p>
+        <div class="challenge-product">
+          <div class="cp-thumb">[Kuwety na zwroty]</div>
+          <div class="cp-info"><div class="cp-name">Kuwety na zwroty</div><div class="cp-dim">Znakowanie laserowe + przygotowane pod RFID · integracja z WMS</div><a href="#">zobacz produkt →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="product-showcase">
+    <div class="ps-visual">
+      <span class="tag">PRODUKTY</span>
+      <h2>Składane skrzynki, totes magazynowe i palety dla operatorów e-commerce</h2>
+      <div class="ps-stage">
+        <span class="ps-sq a"></span><span class="ps-sq b"></span>
+        <span class="ps-render" id="ps-render-10">[Clever Retail Box 4011]</span>
+      </div>
+    </div>
+    <div class="ps-list" data-render-target="ps-render-10">
+      <a class="ps-item is-active" href="#" data-render="[Clever Retail Box 4011]"><h5>Clever Retail Box 4011</h5><div class="ps-note">Składana skrzynka paczkomatowa / fulfillment</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[Clever move box]"><h5>Clever move box</h5><div class="ps-note">Redukcja objętości do 84% (dane bekuplast)</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[silverline]"><h5>silverline</h5><div class="ps-note">AKL, automatyzacja</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[contecline]"><h5>contecline</h5><div class="ps-note">Magazyny automatyczne</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[lightline]"><h5>lightline</h5><div class="ps-note">Kompletacja ręczna</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[Palety Euro]"><h5>Palety Euro</h5><div class="ps-note">Transport DC → DC</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[Skrzyniopalety]"><h5>Skrzyniopalety</h5><div class="ps-note">Wielkogabarytowe</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[Skrzynki paczkomatowe]"><h5>Skrzynki paczkomatowe</h5><div class="ps-note">InPost/Allegro S/M/L</div><span class="ps-cta">Zobacz serię →</span></a>
+      <a class="ps-item" href="#" data-render="[Indywidualne pod paczkomat]"><h5>Indywidualne pod paczkomat</h5><div class="ps-note">Pod operatora</div><span class="ps-cta">Zobacz serię →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ppwr-section">
+  <span class="tag">PPWR · ZGODNOŚĆ</span>
+  <div class="ppwr-header">
+    <h2>PPWR dla e-commerce – art. 29 i co konkretnie musisz zrobić</h2>
+    <p>Polski rynek e-commerce opiera się dziś niemal wyłącznie na opakowaniach jednorazowych (karton, folia stretch, wypełniacze). PPWR zmienia ten model: cele ponownego użycia obejmują opakowania transportowe (pudła tekturowe pozostają poza celami), a art. 24 ogranicza pustą przestrzeń w paczkach. Trzy pilotaże, które warto uruchomić w 2026 r., to składana skrzynka na zwroty (clever move box), skrzynka zwrotna do paczkomatu oraz totes magazynowe w DC w obiegu zamkniętym między magazynami.</p>
+  </div>
+  <div class="article-slider-wrap">
+    <div class="article-slider-nav">
+      <button type="button" aria-label="Poprzedni" onclick="this.closest('.article-slider-wrap').querySelector('.article-slider').scrollBy({left:-340,behavior:'smooth'})">‹</button>
+      <button type="button" aria-label="Następny" onclick="this.closest('.article-slider-wrap').querySelector('.article-slider').scrollBy({left:340,behavior:'smooth'})">›</button>
+    </div>
+    <div class="article-slider">
+      <div class="article-card"><span class="article-tag">Art. 29 ust. 1</span><hr class="art-divider"><p>Kluczowy dla e-commerce – 40% ponownego użycia w opakowaniach transportowych do 2030 r. (cel wiążący), 70% do 2040 r. (cel aspiracyjny). Kary określi polska ustawa krajowa (projekt UC100).</p></div>
+      <div class="article-card"><span class="article-tag">Art. 24</span><hr class="art-divider"><p>Ograniczenie nadmiarowego opakowania – pusta przestrzeń w paczce e-commerce nie będzie mogła przekraczać 50% (od 1 stycznia 2030 r.), co wymusza minimalizację warstw opakowaniowych w wysyłce.</p></div>
+      <div class="article-card"><span class="article-tag">Art. 29 ust. 6</span><hr class="art-divider"><p>Cele ponownego użycia dla napojów (10% w 2030 r., 40% w 2040 r. jako cel aspiracyjny) obejmują dystrybutorów końcowych udostępniających napoje konsumentom.</p></div>
+      <div class="article-card"><span class="article-tag">Art. 50</span><hr class="art-divider"><p>E-commerce sprzedający napoje musi uwzględnić system kaucyjny dla butelek PET i puszek (w Polsce działa od 1 października 2025 r.; art. 50 PPWR wymaga go w całej UE od 2029 r.) – paczkomaty mogą stać się punktami zbiórki.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="action-section">
+  <span class="tag is-dark">NASTĘPNE KROKI</span>
+  <div class="action-head">
+    <h2>Co możesz zrobić już teraz</h2>
+    <div class="action-quote">
+      <span class="qmark">&ldquo;</span>
+      <blockquote>Operatorzy e-commerce i fulfillmentu są objęci celami ponownego użycia opakowań transportowych: co najmniej 40% do 2030 r. (cel wiążący) i 70% do 2040 r. (cel aspiracyjny).</blockquote>
+      <cite>na podstawie rozporządzenia (UE) 2025/40 (PPWR), art. 29 – EUR-Lex</cite>
+    </div>
+  </div>
+  <div class="action-steps">
+    <div class="action-step is-open">
+      <div class="as-num">01</div>
+      <h4>Przeprowadź audyt PPWR</h4>
+      <div class="as-desc">Sprawdź gotowość operatora e-commerce w kilka minut.</div>
+      <a class="as-link" href="#">Przejdź do audytu →</a>
+    </div>
+    <div class="action-step">
+      <div class="as-num">02</div>
+      <h4>Oblicz koszt PPWR</h4>
+      <div class="as-desc">Porównaj opakowania jednorazowe i zwrotne, zobacz próg rentowności.</div>
+      <a class="as-link" href="#">Otwórz kalkulator →</a>
+    </div>
+    <div class="action-step">
+      <div class="as-num">03</div>
+      <h4>Zapytaj eksperta</h4>
+      <div class="as-desc">Zapytaj eksperta o PPWR w swojej branży.</div>
+      <a class="as-link" href="#kontakt">Umów rozmowę →</a>
+    </div>
+  </div>
+  <p class="action-hint">→ przewiń w poziomie, aby odsłonić kolejne kroki</p>
+</section>
+
+<section class="case-section-v10 alt-bg">
+  <span class="tag">Case Studies</span>
+  <h2>Opakowania wielokrotnego użytku we wdrożeniach bekuplast</h2>
+  <p class="case-intro">Każde wdrożenie to osobna historia naszego Klienta. Indywidualne wymagania, do których dopasowujemy optymalne rozwiązania.</p>
+  <div class="case-carousel-wrap">
+    <div class="case-carousel is-photo is-loop">
+      <article class="case-slide is-photo">
+        <div class="case-photo">[foto wdrożenia]</div>
+        <div class="case-body">
+          <div class="case-name">ROSSMANN</div>
+          <p class="case-desc">Intralogistyka sieci drogerii (DE) – pojemniki obiegowe w magazynie centralnym.</p>
+          <div class="case-chips"><span class="case-chip">2025</span><span class="case-chip">160 000 pojemników</span></div>
+        </div>
+      </article>
+      <article class="case-slide is-photo">
+        <div class="case-photo">[foto wdrożenia]</div>
+        <div class="case-body">
+          <div class="case-name">Orbico</div>
+          <p class="case-desc">Dystrybucja beauty i FMCG (PL) – pojemniki zwrotne w kompletacji zamówień.</p>
+          <div class="case-chips"><span class="case-chip">2023</span><span class="case-chip">46 000 pojemników</span></div>
+        </div>
+      </article>
+      <article class="case-slide is-photo">
+        <div class="case-photo">[foto wdrożenia]</div>
+        <div class="case-body">
+          <div class="case-name">Onninen</div>
+          <p class="case-desc">Dystrybucja materiałów budowlanych (PL) – pojemniki contecline.</p>
+          <div class="case-chips"><span class="case-chip">2019</span><span class="case-chip">40 000 pojemników</span></div>
+        </div>
+      </article>
+      <article class="case-slide is-photo">
+        <div class="case-photo">[foto wdrożenia]</div>
+        <div class="case-body">
+          <div class="case-name">Auto Partner SA</div>
+          <p class="case-desc">Dystrybucja części samochodowych (PL) – obieg zwrotny w centrum dystrybucyjnym.</p>
+          <div class="case-chips"><span class="case-chip">2022</span><span class="case-chip">27 000 pojemników</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="case-nav is-center">
+      <button type="button" aria-label="Poprzednie wdrożenie" onclick="caseLoop(this,-1)">‹</button>
+      <button type="button" aria-label="Następne wdrożenie" onclick="caseLoop(this,1)">›</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- KOSZT PPWR – nagłówek STAŁY na każdej stronie; różni się tylko akapit {{PARA}} -->
+<section class="koszt-section">
+  <div class="koszt-content">
+    <span class="section-eyebrow">KOSZT PPWR</span>
+    <h2>Koszt przejścia na opakowania wielokrotnego użytku</h2>
+    <p>Porównaj koszt kartonów jednorazowych i zwrotnych pojemników e-commerce – kalkulator pokaże próg rentowności i strukturę emisji CO₂ dla operatora fulfillmentu.</p>
+    <a href="#" class="btn btn-secondary btn-lg">Oblicz koszt PPWR w 2 min.</a>
+  </div>
+  <div class="koszt-illustration">
+    <span class="illustration-label">Kalkulator kosztu PPWR</span>
+  </div>
+</section>
+
+<section class="alt-bg">
+  <span class="tag">POWIĄZANE</span>
+  <h2>Może Cię też zainteresować</h2>
+  <div class="related-grid-v10">
+    <div class="related-card">
+      <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg></div>
+      <h5>Handel detaliczny i FMCG</h5>
+      <hr class="rc-divider">
+      <p>Sieci handlowe to często sprzedawcy na Twoich platformach marketplace. Art. 29 PPWR obejmuje je tak samo jak operatorów e-commerce.</p>
+      <a class="btn btn-outline btn-sm rc-btn" href="#">Zobacz więcej</a>
+    </div>
+    <div class="related-card">
+      <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></div>
+      <h5>Logistyka i transport (3PL)</h5>
+      <hr class="rc-divider">
+      <p>Operatorzy logistyczni B2B (Raben, Rohlig, DSV) obsługujący transport międzymagazynowy.</p>
+      <a class="btn btn-outline btn-sm rc-btn" href="#">Zobacz więcej</a>
+    </div>
+    <div class="related-card">
+      <div class="rc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+      <h5>Intralogistyka i magazyn</h5>
+      <hr class="rc-divider">
+      <p>AKL, shuttle, WMS – fundament fulfillment center.</p>
+      <a class="btn btn-outline btn-sm rc-btn" href="#">Zobacz więcej</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq-split">
+  <div class="split">
+    <div class="split-head">
+      <span class="tag">FAQ</span>
+      <h2>Najczęściej zadawane pytania</h2>
+      <p class="sticky-hint">↓ przewiń pytania</p>
+    </div>
+    <div class="faq-accordion faq-list">
+  <details><summary>Czym jest art. 29 PPWR i kogo obejmuje?</summary><p>Art. 29 PPWR dotyczy podmiotów stosujących opakowania transportowe – handel elektroniczny jest objęty wprost (art. 29 ust. 3). Sieci handlowe, operatorzy fulfillmentu, kurierzy i platformy marketplace podlegają mu o tyle, o ile stosują takie opakowania. Obowiązek: 40% ponownego użycia opakowań transportowych do 2030 r. (cel wiążący) i 70% do 2040 r. (cel aspiracyjny). Z celów ponownego użycia zwolnione są mikroprzedsiębiorstwa udostępniające nie więcej niż 1000 kg opakowań rocznie (art. 29 ust. 13). Pudła tekturowe są wyłączone z tych obowiązków (art. 29 ust. 4 lit. d), co jest istotne dla paczek e-commerce.</p></details>
+<details><summary>Czy Allegro, InPost i DPD są objęte PPWR?</summary><p>Tak, o ile stosują opakowania transportowe – a operatorzy fulfillmentu i platformy marketplace zwykle je stosują. Dotyczy to m.in. Allegro Fulfillment, Amazon Logistics, InPost (fulfillment i paczkomaty), DPD, DHL, FedEx oraz kurierów lokalnych. Rozporządzenie nie wymienia ich jako odrębnych adresatów – podlegają art. 29 jako podmioty stosujące opakowania transportowe.</p></details>
+<details><summary>Co to jest clever move box i czym różni się od zwykłej skrzynki?</summary><p>Clever move box to składana skrzynka z tworzywa – po zwrocie redukuje objętość do 84% w porównaniu ze skrzynkami sztywnymi. Ogranicza puste przebiegi w transporcie zwrotnym (kurier zabiera na jednym przebiegu znacznie więcej zwracanych skrzynek).</p></details>
+<details><summary>Czy można zrobić skrzynkę dopasowaną do skrytki paczkomatu InPost?</summary><p>Tak – projektujemy skrzynki pod skrytki paczkomatowe (InPost w rozmiarach S/M/L, automaty Allegro One Box). Czas projektu i prototypu to 8–12 tygodni. Wymaga uzgodnienia z operatorem paczkomatu.</p></details>
+<details><summary>Jakie kary za niespełnienie art. 29?</summary><p>Kary za niespełnienie celów PPWR określi polska ustawa krajowa (projekt UC100, w toku prac legislacyjnych). Ich ostateczna wysokość nie jest jeszcze przesądzona.</p></details>
+<details><summary>Ile cykli wytrzymuje clever move box?</summary><p>Skrzynki składane z HDPE w jakości przemysłowej wytrzymują 80–120 cykli rotacji (zależnie od intensywności sztaplowania w transporcie). To 5–8 lat eksploatacji w typowym 3PL e-commerce.</p></details>
+<details><summary>Czy macie doświadczenie z fulfillmentem 3PL w DACH?</summary><p>Tak – bekuplast obsługuje operatorów fulfillmentu w DACH od dekad. Współpracujemy z Hermes Fulfillment, DHL Supply Chain (DE) oraz polskimi operatorami.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="form-cta" id="kontakt">
+  <div class="form-cta-grid">
+    <div class="form-cta-content">
+      <span class="section-eyebrow">KONTAKT</span>
+      <h2>Omówmy rozwiązanie dla Twojego procesu</h2>
+      <ul>
+        <li>Kontakt do 24 godzin</li>
+        <li>Rozmawiamy o Twoich konkretnych potrzebach</li>
+        <li>Bezpłatnie i bez zobowiązań</li>
+        <li>Możliwość pozyskania próbek produktów</li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <h3>Pozostaw dane kontaktowe</h3>
+      <form onsubmit="return false">
+        <div class="form-field">
+          <label for="cf-name">Imię i nazwisko</label>
+          <input id="cf-name" type="text" placeholder="Twoje imię i nazwisko">
+        </div>
+        <div class="form-field">
+          <label for="cf-company">Firma</label>
+          <input id="cf-company" type="text" placeholder="Nazwa firmy">
+        </div>
+        <div class="form-field">
+          <label for="cf-email">E-mail</label>
+          <input id="cf-email" type="email" placeholder="Adres e-mail">
+        </div>
+        <div class="form-field">
+          <label for="cf-phone">Telefon</label>
+          <input id="cf-phone" type="tel" placeholder="Numer telefonu">
+        </div>
+        <label class="form-consent">
+          <input type="checkbox" id="cf-consent">
+          <span>Wyrażam zgodę na przetwarzanie danych osobowych i potwierdzam, że zapoznałem/am się z <a href="#">Polityką prywatności</a> dotyczącą zasad ich przetwarzania.</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg">Proszę o kontakt</button>
+      </form>
+    </div>
+  </div>
+</section></div>
+</div>
+<script>
+/* Produkty – render po lewej podmienia się wraz z aktywnym boksem; aktywacja bliżej GÓRY ekranu */
+document.querySelectorAll('.ps-list').forEach(function (list) {
+  var renderEl = document.getElementById(list.dataset.renderTarget);
+  var items = Array.prototype.slice.call(list.querySelectorAll('.ps-item'));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        items.forEach(function (i) { i.classList.remove('is-active'); });
+        e.target.classList.add('is-active');
+        if (renderEl) { renderEl.textContent = e.target.dataset.render; }
+      }
+    });
+  }, { rootMargin: '-22% 0px -68% 0px', threshold: 0 });
+  items.forEach(function (i) { io.observe(i); });
+});
+
+/* Wdrożenia – karuzela „endless loop": kopia przed i po, start w środku (podgląd sąsiadów po obu stronach) */
+function caseGap(car) { var cs = getComputedStyle(car); return parseFloat(cs.columnGap || cs.gap) || 28; }
+document.querySelectorAll('.case-carousel.is-loop').forEach(function (car) {
+  var originals = Array.prototype.slice.call(car.children);
+  var n = originals.length;
+  originals.forEach(function (node) { car.appendChild(node.cloneNode(true)); });
+  originals.slice().reverse().forEach(function (node) { car.insertBefore(node.cloneNode(true), car.firstChild); });
+  function setW() { return n * (originals[0].getBoundingClientRect().width + caseGap(car)); }
+  requestAnimationFrame(function () { car.scrollLeft = setW(); });
+  car.addEventListener('scroll', function () {
+    var s = setW();
+    if (car.scrollLeft < s) car.scrollLeft += s;
+    else if (car.scrollLeft >= 2 * s) car.scrollLeft -= s;
+  });
+});
+function caseLoop(btn, dir) {
+  var car = btn.closest('.case-carousel-wrap').querySelector('.case-carousel');
+  var step = car.children[0].getBoundingClientRect().width + caseGap(car);
+  car.scrollBy({ left: dir * step, behavior: 'smooth' });
+}
+</script>
+
+<div id="bk-bar">
+ <span class="bk-chip"><span class="bk-sw sw-green"></span>zostaje</span>
+ <span class="bk-chip"><span class="bk-sw sw-blue"></span>realne (katalog)</span>
+ <span class="bk-chip"><span class="bk-sw sw-yellow"></span>neutralne</span>
+ <span class="bk-chip"><span class="bk-sw sw-red"></span>usunięte</span>
+ <span class="bk-cnt" id="bk-cnt"></span>
+ <button id="bk-toggle">Ukryj podświetlenia</button>
+</div>
+<div id="bk-tip"></div>
+<script id="bk-data" type="application/json">[{"old": "Allegro Fulfillment, Amazon Logistics, InPost, DPD czy DHL podlegają mu o tyle, o ile stosują takie opakowania.", "new": "Operatorzy fulfillmentu, platformy marketplace i firmy kurierskie podlegają art. 29 o tyle, o ile stosują opakowania transportowe – rozporządzenie nie wymienia ich z nazwy jako odrębnych adresatów.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – wygenerowane; PPWR nie wymienia tych podmiotów z nazwy (ref. A3/C2)", "why": "Nazwy osób trzecich (marek) użyte jako adresaci regulacji; PPWR ich nie wymienia (ref. A3: „kurierzy/operatorzy fulfillmentu/platformy marketplace NIE są wymienieni jako odrębni adresaci\"). Zostawiamy poprawną tezę regulacyjną bez nazw.", "section": "Kluczowe wnioski – bullet 1 (L1224)", "remove": false}, {"old": "Art. 29 PPWR objął e-commerce i 3PL na równi z sieciami handlowymi. Obowiązek dotyczy podmiotów stosujących opakowania transportowe – e-commerce jest objęty wprost (art. 29 ust. 3). ... Cel: 40% ponownego użycia do 2030 r.", "new": "Art. 29 PPWR objął e-commerce i 3PL na równi z sieciami handlowymi. Obowiązek dotyczy podmiotów stosujących opakowania transportowe – e-commerce jest objęty wprost (art. 29 ust. 3). Cel: 40% ponownego użycia do 2030 r.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29 ust. 1 i 3 (ref. A2/A3/C2)", "why": "Potwierdzone wobec PPWR_fakty_referencja_PL: cel 40% = art. 29 ust. 1 (ref. A2), e-commerce wprost = art. 29 ust. 3 (ref. A3). Uwaga redakcyjna: cel 40% wynika z ust. 1, a nie z ust. 3 – w tekście numer ustępu przy „objęty wprost\" (ust. 3) dotyczy poprawnie e-commerce, więc zdanie jest spójne.", "section": "Kluczowe wnioski – bullet 1 (L1224)", "remove": false}, {"old": "Składane skrzynki (clever move box) redukują objętość po zwrocie do 84%, eliminując puste przebiegi w transporcie.", "new": "Składane skrzynki (clever move box) redukują objętość po zwrocie do 84%, ograniczając puste przebiegi w transporcie.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/pojemniki-o-zredukowanej-objetosci/ („do 84%\" + Lift-Lock)", "why": "Korpus bekuplast: pojemniki o zredukowanej objętości – redukcja „do 84%\" po złożeniu. Drobna korekta „eliminując\"→„ograniczając\" (realistyczniej).", "section": "Kluczowe wnioski – bullet 2 (L1224)", "remove": false}, {"old": "Paczkomaty InPost to naturalna baza dla RTP (opakowań zwrotnych). Konsument oddaje skrzynkę zwrotną do paczkomatu → kurier zabiera → DC myje → ponowna dystrybucja. Infrastruktura już istnieje.", "new": "Rozbudowana sieć automatów paczkowych w Polsce może stać się naturalną bazą dla opakowań zwrotnych (RTP): konsument oddaje skrzynkę do automatu → kurier zabiera → DC czyści → ponowna dystrybucja. Infrastruktura automatów już istnieje.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – teza o systemie/infrastrukturze osoby trzeciej (InPost)", "why": "Usuwamy nazwę osoby trzeciej (InPost) i twierdzenie o cudzej infrastrukturze; zostawiamy neutralny opis obiegu bez marki.", "section": "Kluczowe wnioski – bullet 3 (L1224)", "remove": false}, {"old": "Niemcy budują opakowania wielokrotnego użytku w e-commerce (Mehrweg) od 2024 r. (piloty Tchibo, Otto, Zalando), ale bez porównywalnej infrastruktury automatów.", "new": "Rynki Europy Zachodniej rozwijają opakowania wielokrotnego użytku w e-commerce, jednak bez porównywalnej do Polski infrastruktury automatów paczkowych.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – wygenerowane; data 2024 i konkretne piloty osób trzecich", "why": "Zmyślona data 2024 i nazwy pilotaży osób trzecich (Tchibo/Otto/Zalando) – bez źródła. Zastępujemy tezą ogólną bez liczb i nazw.", "section": "Kluczowe wnioski – bullet 4 (L1224)", "remove": false}, {"old": "Fulfillment center obsługujące 1 mln paczek miesięcznie inwestuje 12–28 mln zł w flotę opakowań wielokrotnego użytku i system zwrotu.", "new": "Przejście na flotę opakowań wielokrotnego użytku i system zwrotu to inwestycja, której skala zależy od wolumenu paczek i profilu operatora – wyliczymy ją dla Twojego procesu.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – wygenerowane (wolumen i kwota inwestycji)", "why": "Zmyślone wolumeny i kwoty bez źródła. Neutralizujemy, kierując do indywidualnego wyliczenia.", "section": "Kluczowe wnioski – bullet 5 (L1224)", "remove": false}, {"old": "Okres zwrotu: 30–42 miesiące.", "new": "Okres zwrotu inwestycji zależy od skali i intensywności rotacji – oszacujemy go w kalkulatorze.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – wygenerowane (ROI w miesiącach)", "why": "Zmyślony ROI bez źródła; zastąpione odesłaniem do kalkulatora.", "section": "Kluczowe wnioski – bullet 5 (L1224)", "remove": false}, {"old": "Karton jednorazowy dominuje w opakowaniach e-commerce", "new": "Karton jednorazowy dominuje w opakowaniach e-commerce", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "teza jakościowa / ogólna prawidłowość rynkowa – nie wymaga źródła", "why": "Ogólna, bezsporna teza jakościowa bez konkretnych liczb – dopuszczalna.", "section": "Wyzwanie 01 – nagłówek H4 (L1241)", "remove": false}, {"old": "W typowym polskim fulfillment center obsługującym 1 mln paczek miesięcznie zużywa się rocznie 5–8 mln szt. kartonów jednorazowych i 12–18 ton folii stretch. Koszt utylizacji: 2,8–4,1 mln zł/rok.", "new": "W typowym fulfillment center dominują jednorazowe kartony i folia stretch, generujące istotny wolumen odpadów opakowaniowych oraz koszt ich utylizacji.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – wygenerowane (wolumeny i koszty per zakład)", "why": "Wszystkie liczby (paczki, kartony, tony folii, koszt zł) zmyślone bez źródła. Neutralny opis jakościowy.", "section": "Wyzwanie 01 – akapit (L1242)", "remove": false}, {"old": "Clever Retail Box 4011", "new": "Clever-Retail-Box", "color": "blue", "status": "ZAMIEN_NA_PRAWDZIWE", "stlab": "Zamienione na realne dane z katalogu bekuplast", "src": "https://bekuplast.pl/produkty/pojemniki-o-zredukowanej-objetosci/ (Clever-Retail-Box; brak indeksu „4011\")", "why": "Korpus potwierdza produkt „Clever-Retail-Box\" (składany, Lift-Lock, do pobrania osobna ulotka), ale NIE indeks „4011\". Usuwamy niepotwierdzony numer, zostawiamy realną nazwę serii.", "section": "Wyzwanie 01 – karta produktu, nazwa (L1245)", "remove": false}, {"old": "Skrzynka zwrotna e-commerce + totes · amortyzacja 30–42 mies.", "new": "Skrzynka zwrotna e-commerce · okres amortyzacji zależny od skali wdrożenia", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – wygenerowane (ROI); powtórzenie zmyślonego okresu; „totes\" niepotwierdzona kategoria oferty PL", "why": "Zmyślony okres zwrotu; zastąpiony sformułowaniem bez liczby. Dodatkowo usuwamy „totes\" – to nie jest nazwana kategoria w polskiej ofercie bekuplast (korpus: brak „totes\" jako produktu PL), spójnie z neutralizacją hero i meta.", "section": "Wyzwanie 01 – karta produktu, opis (L1245)", "remove": false}, {"old": "Puste przebiegi w transporcie zwrotnym", "new": "Puste przebiegi w transporcie zwrotnym", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "ogólna prawidłowość logistyczna – nie wymaga źródła", "why": "Teza jakościowa, bezsporna, bez liczb.", "section": "Wyzwanie 02 – nagłówek H4 (L1250)", "remove": false}, {"old": "Zwroty to 8–14% paczek, a opakowanie zwrotne wraca od konsumenta do DC puste. Sztywna skrzynka zajmuje po zwrocie tyle samo miejsca co pełna – składana redukuje objętość do 84%.", "new": "Znacząca część paczek wraca jako zwroty, a opakowanie zwrotne wraca od konsumenta do DC puste. Sztywna skrzynka zajmuje po zwrocie tyle samo miejsca co pełna – składana redukuje objętość do 84%.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "84% – bekuplast (potwierdzone); „8–14%\" – brak źródła, wygenerowane", "why": "Statystyka „8–14%\" zmyślona (dodatkowo niespójna z 18–24% w Wyzwaniu 04) – usuwamy liczbę. Fragment 84% zostaje (bekuplast: pojemniki o zredukowanej objętości).", "section": "Wyzwanie 02 – akapit (L1251)", "remove": false}, {"old": "Redukcja objętości po złożeniu do 84% (dane bekuplast)", "new": "Redukcja objętości po złożeniu do 84% (dane bekuplast)", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/pojemniki-o-zredukowanej-objetosci/", "why": "Potwierdzone w korpusie; poprawnie oznaczone jako dane bekuplast.", "section": "Wyzwanie 02 – karta produktu (L1254)", "remove": false}, {"old": "Art. 29 PPWR – obowiązek po stronie podmiotu stosującego opakowania transportowe", "new": "Art. 29 PPWR – obowiązek po stronie podmiotu stosującego opakowania transportowe", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29 ust. 1 (ref. C2)", "why": "Poprawny adresat regulacji potwierdzony wobec PPWR (ref. C2: „podmioty gospodarcze stosujące opakowania transportowe\").", "section": "Wyzwanie 03 – nagłówek H4 (L1259)", "remove": false}, {"old": "Allegro, InPost, DPD, DHL, FedEx czy kurierzy lokalni podlegają art. 29 o tyle, o ile stosują opakowania transportowe (e-commerce jest objęty wprost). Cel: 40% ponownego użycia opakowań transportowych do 2030 r.", "new": "Podmioty stosujące opakowania transportowe (operatorzy fulfillmentu, platformy marketplace, kurierzy) podlegają art. 29 o tyle, o ile stosują takie opakowania – rozporządzenie nie wymienia ich z nazwy. Cel: 40% ponownego użycia opakowań transportowych do 2030 r.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "nazwy – brak/wygenerowane; cel 40%/2030 – EUR-Lex art. 29 ust. 1 (ref. A2)", "why": "Usuwamy nazwy osób trzecich (Allegro/InPost/DPD/DHL/FedEx). Cel 40%/2030 zostaje – potwierdzony EUR-Lex art. 29 ust. 1 (ref. A2).", "section": "Wyzwanie 03 – akapit (L1260)", "remove": false}, {"old": "clever move box + totes + palety plastikowe · InPost/Allegro S/M/L", "new": "clever move box + palety plastikowe · skrzynki w wymiarach dopasowanych pod automaty paczkowe", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "palety plastikowe – bekuplast.pl/produkty/palety-z-tworzyw-sztucznych/ (TAK); clever move box – bekuplast (TAK); „totes\" i „InPost/Allegro S/M/L\" – brak", "why": "Produkty (clever move box, palety plastikowe) potwierdzone w korpusie. Usuwamy „totes\" (nie jest nazwaną kategorią oferty PL) oraz deklarację zgodności ze skrytkami InPost/Allegro (osoby trzecie, niepotwierdzone) – zamieniamy na neutralne „automaty paczkowe\".", "section": "Wyzwanie 03 – karta produktu (L1263)", "remove": false}, {"old": "Zwroty w e-commerce – kuwety na produkty zwrócone", "new": "Zwroty w e-commerce – pojemniki na produkty zwrócone", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "funkcja opisowa OK, ale „kuwety\" niepotwierdzone jako nazwana kategoria oferty PL (korpus: brak „kuwet\")", "why": "Korekta względem pierwotnej decyzji (było PRAWDA_ZOSTAW): „kuwety na zwroty\" nie występują jako nazwana kategoria w ofercie bekuplast PL (spójnie z neutralizacją hero i meta description, gdzie „kuwety\" usuwamy). Zamieniamy na neutralne „pojemniki na produkty zwrócone\".", "section": "Wyzwanie 04 – nagłówek H4 (L1268)", "remove": false}, {"old": "W polskim e-commerce współczynnik zwrotów wynosi 18–24% w branży modowej i 8–12% w elektronice. Kuwety zwrotne to dziś dla większości operatorów improwizacja.", "new": "Współczynnik zwrotów w e-commerce bywa wysoki, zwłaszcza w modzie – pojemniki zwrotne porządkują ten proces, który dziś dla wielu operatorów jest improwizacją.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – wygenerowane statystyki rynkowe zwrotów", "why": "Statystyki zwrotów zmyślone bez źródła. Neutralny opis jakościowy; „kuwety\" → „pojemniki\" dla spójności z ofertą PL.", "section": "Wyzwanie 04 – akapit (L1269)", "remove": false}, {"old": "Znakowanie laserowe + przygotowane pod RFID · integracja z WMS", "new": "Trwałe znakowanie i miejsce na etykietę · przygotowanie pod identyfikację (np. RFID) · integracja z WMS", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – neutralne (katalog bekuplast NIE publikuje metod znakowania laser/hot-stamp/in-mould jako oferty usługowej; wymienia jedynie uchwyty/pola na etykiety)", "why": "Reguła 5: metody znakowania (laser) nie są potwierdzone w katalogu jako usługa, więc opisujemy neutralnie bez wskazywania konkretnej technologii. 'RFID' i 'WMS' pozostają jako ogólne terminy branżowe (przygotowanie pod identyfikację), bez twierdzenia o konkretnej normie czy standardzie. Usunięto pewnik 'laserowe'.", "section": "Wyzwanie 04 – karta produktu (L1272)", "remove": false}, {"old": "[Clever Retail Box 4011]", "new": "Clever-Retail-Box", "color": "blue", "status": "ZAMIEN_NA_PRAWDZIWE", "stlab": "Zamienione na realne dane z katalogu bekuplast", "src": "https://bekuplast.pl/produkty/pojemniki-o-zredukowanej-objetosci/ (Clever-Retail-Box; brak „4011\")", "why": "Realna nazwa w korpusie to „Clever-Retail-Box\" bez numeru „4011\". Zamienić wystąpienie w scenie (L1284).", "section": "Produkty – scena (L1284)", "remove": false}, {"old": "Clever Retail Box 4011", "new": "Clever-Retail-Box", "color": "blue", "status": "ZAMIEN_NA_PRAWDZIWE", "stlab": "Zamienione na realne dane z katalogu bekuplast", "src": "https://bekuplast.pl/produkty/pojemniki-o-zredukowanej-objetosci/ (Clever-Retail-Box; brak „4011\")", "why": "Realna nazwa w korpusie to „Clever-Retail-Box\" bez numeru „4011\". Zamienić wszystkie wystąpienia „Clever Retail Box 4011\" na „Clever-Retail-Box\" (scena L1284 + kafelek L1290 + Wyzwanie 01 L1245).", "section": "Produkty – kafelek H5 (L1290)", "remove": false}, {"old": "Składana skrzynka paczkomatowa / fulfillment", "new": "Składana skrzynka retail / fulfillment", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "korpus: Clever-Retail-Box = składana skrzynka retail/e-commerce; „paczkomatowa\" niepotwierdzone", "why": "„Paczkomatowa\" sugeruje zgodność z automatami osób trzecich – niepotwierdzone. Neutralne „retail / fulfillment\".", "section": "Produkty – kafelek, ps-note (L1290)", "remove": false}, {"old": "Clever move box · Redukcja objętości do 84% (dane bekuplast)", "new": "Clever move box · Redukcja objętości do 84% (dane bekuplast)", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/pojemniki-o-zredukowanej-objetosci/", "why": "Potwierdzone w korpusie.", "section": "Produkty – kafelek (L1291)", "remove": false}, {"old": "silverline · AKL, automatyzacja", "new": "silverline · AKL, automatyzacja", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/pojemniki-przemyslowe-do-automatycznych-magazynow-euro-norm-silverline/", "why": "Seria silverline i przeznaczenie do magazynów automatycznych (AKL) potwierdzone w korpusie.", "section": "Produkty – kafelek (L1292)", "remove": false}, {"old": "contecline · Magazyny automatyczne", "new": "contecline · Magazyny automatyczne", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/pojemniki-do-magazynow-automatycznych-euro-norm-contecline/", "why": "Seria contecline do magazynów automatycznych potwierdzona w korpusie.", "section": "Produkty – kafelek (L1293)", "remove": false}, {"old": "lightline · Kompletacja ręczna", "new": "lightline · Kompletacja ręczna", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/pojemniki-plastikowe-euro-norm-lightline/", "why": "Seria lightline potwierdzona w korpusie (lekkie pojemniki EURO-NORM).", "section": "Produkty – kafelek (L1294)", "remove": false}, {"old": "Palety Euro · Transport DC → DC", "new": "Palety Euro · Transport DC → DC", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/palety-z-tworzyw-sztucznych/", "why": "Palety plastikowe Euro potwierdzone w korpusie.", "section": "Produkty – kafelek (L1295)", "remove": false}, {"old": "Skrzyniopalety · Wielkogabarytowe", "new": "Skrzyniopalety · Wielkogabarytowe", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/skrzyniopalety-plastikowe-euro-norm/", "why": "Skrzyniopalety plastikowe HDPE potwierdzone w korpusie.", "section": "Produkty – kafelek (L1296)", "remove": false}, {"old": "Skrzynki paczkomatowe · InPost/Allegro S/M/L", "new": "Skrzynki dopasowane pod automaty · wymiary pod automaty paczkowe", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – zgodność ze skrytkami osób trzecich niepotwierdzona", "why": "Deklaracja zgodności z rozmiarami skrytek InPost/Allegro (osoby trzecie) niepotwierdzona. Neutralizujemy do „automaty paczkowe\".", "section": "Produkty – kafelek (L1297)", "remove": false}, {"old": "Indywidualne pod paczkomat · Pod operatora", "new": "Projekt indywidualny · Pod operatora", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – neutralne (katalog potwierdza personalizację/indywidualny projekt pojemników, ale NIE potwierdza dedykacji 'pod paczkomat'; MOQ i terminy nie są publikowane)", "why": "Reguła 2/6: personalizacja wymiarów i projekt indywidualny są w zakresie oferty (potwierdzone case studies indywidualnie projektowanych pojemników), ale dopasowanie 'pod paczkomat' nie jest potwierdzone w katalogu. Zostawiamy neutralne 'projekt indywidualny', bez liczb (MOQ/termin nie publikowane).", "section": "Produkty – kafelek (L1298)", "remove": false}, {"old": "cele ponownego użycia obejmują opakowania transportowe (pudła tekturowe pozostają poza celami), a art. 24 ogranicza pustą przestrzeń w paczkach ... Trzy pilotaże, które warto uruchomić w 2026 r.", "new": "cele ponownego użycia obejmują opakowania transportowe (pudła tekturowe pozostają poza celami), a art. 24 ogranicza pustą przestrzeń w paczkach ... Trzy pilotaże, które warto uruchomić w 2026 r.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29 ust. 4 lit. d (tektura – ref. A3/B4); art. 24 (pusta przestrzeń – temat); „2026\" = rekomendacja redakcyjna", "why": "Tektura wyłączona (art. 29 ust. 4 lit. d – potwierdzone ref. A3/B4). Temat art. 24 (pusta przestrzeń) potwierdzony jako obszar regulacji, bez podawania tu konkretnego progu/daty – w akapicie nie ma liczb, więc bezpieczne. „2026 r.\" to zalecenie doradcze, nie fakt regulacyjny – dopuszczalne.", "section": "PPWR – akapit wprowadzający (L1307)", "remove": false}, {"old": "40% ponownego użycia w opakowaniach transportowych do 2030 r. (cel wiążący), 70% do 2040 r. (cel aspiracyjny). Kary określi polska ustawa krajowa (projekt UC100).", "new": "40% ponownego użycia w opakowaniach transportowych do 2030 r. (cel wiążący), 70% do 2040 r. (cel niewiążący – „dążą do\"). Kary określi polska ustawa krajowa (w toku prac legislacyjnych).", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "cele: EUR-Lex art. 29 ust. 1 (ref. A2, potwierdzone); „projekt UC100\" – numer niepotwierdzony; mechanizm kar – art. 68 (ref. C1)", "why": "Cele 40%/70% potwierdzone (art. 29 ust. 1, ref. A2). Numer „UC100\" niezweryfikowany – usuwamy. Uwaga wobec ref. (zasada nadrzędna 1): cel 2040 to cel niewiążący („dążą do\"/„shall endeavour\") – korygujemy „aspiracyjny\" na „niewiążący – dążą do\", by nie prezentować 70% jako twardego wymogu prawnego. Mechanizm kar zostaje (art. 68 PPWR: kary ustalą państwa członkowskie).", "section": "PPWR – karta Art. 29 ust. 1 (L1315)", "remove": false}, {"old": "pusta przestrzeń w paczce e-commerce nie będzie mogła przekraczać 50% (od 1 stycznia 2030 r.), co wymusza minimalizację warstw opakowaniowych w wysyłce.", "new": "Ograniczenie nadmiarowego opakowania – art. 24 PPWR wprowadza limit pustej przestrzeni w paczkach e-commerce, co wymusza minimalizację warstw opakowaniowych w wysyłce.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "art. 24 PPWR (temat pustej przestrzeni potwierdzony jako obszar regulacji); dokładny próg 50% i data 1.01.2030 NIE potwierdzone w PPWR_fakty_referencja_PL", "why": "Temat art. 24 (pusta przestrzeń) potwierdzony, ale konkretny próg „50%\" i data „1.01.2030\" nie są w dokumencie referencyjnym. Usuwamy niepotwierdzoną liczbę i datę. KOREKTA wobec pierwotnej decyzji: usuwamy też redakcyjne zastrzeżenie „(dokładny próg i termin do potwierdzenia...)\" – to wewnętrzna notatka, nie może trafić na publikowaną stronę.", "section": "PPWR – karta Art. 24 (L1316)", "remove": false}, {"old": "Cele ponownego użycia dla napojów (10% w 2030 r., 40% w 2040 r. jako cel aspiracyjny) obejmują dystrybutorów końcowych udostępniających napoje konsumentom.", "new": "Cele ponownego użycia dla napojów (10% w 2030 r., 40% w 2040 r. jako cel niewiążący – „dążą do\") obejmują dystrybutorów końcowych udostępniających napoje konsumentom.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29 ust. 6 (ref. A5: 10% wiążący / 40% niewiążący „dążą do\")", "why": "Potwierdzone wobec PPWR (art. 29 ust. 6, ref. A5). Drobna korekta wobec zasady nadrzędnej 1: „aspiracyjny\"→„niewiążący – dążą do\" (cel 2040). „Dystrybutorzy końcowi\" to poprawny adresat ust. 6 (ref. A5/C2).", "section": "PPWR – karta Art. 29 ust. 6 (L1317)", "remove": false}, {"old": "system kaucyjny dla butelek PET i puszek (w Polsce działa od 1 października 2025 r.; art. 50 PPWR wymaga go w całej UE od 2029 r.) – paczkomaty mogą stać się punktami zbiórki.", "new": "E-commerce sprzedający napoje musi uwzględnić system kaucyjny dla butelek PET i puszek – automaty zbiórcze mogą stać się punktami zwrotu.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "daty (1.10.2025 / 2029) i przypisanie do „art. 50\" NIE potwierdzone w PPWR_fakty_referencja_PL; „paczkomaty\" – osoba trzecia", "why": "Daty i numer artykułu niezweryfikowane wobec dokumentu referencyjnego; „paczkomaty\" (system osoby trzeciej) zamieniamy na „automaty zbiórcze\". Zostawiamy tezę bez twardych dat i bez numeru artykułu. KOREKTA wobec pierwotnej decyzji: usuwamy redakcyjne zastrzeżenie „(szczegółowe daty i podstawa w PPWR do potwierdzenia...)\" – to wewnętrzna notatka, nie treść publiczna. Rekomendacja: rozważyć usunięcie całej karty (nagłówek „Art. 50\" bez potwierdzonej podstawy) albo zmianę nagłówka na neutralny „System kaucyjny\".", "section": "PPWR – karta Art. 50 (L1318)", "remove": false}, {"old": "Operatorzy e-commerce i fulfillmentu są objęci celami ponownego użycia opakowań transportowych: co najmniej 40% do 2030 r. (cel wiążący) i 70% do 2040 r. (cel aspiracyjny).", "new": "Operatorzy e-commerce i fulfillmentu są objęci celami ponownego użycia opakowań transportowych: co najmniej 40% do 2030 r. (cel wiążący) i 70% do 2040 r. (cel niewiążący – „dążą do\").", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29 ust. 1 (ref. A2)", "why": "Potwierdzone wobec PPWR (art. 29 ust. 1, ref. A2). Korekta wobec zasady nadrzędnej 1: „aspiracyjny\"→„niewiążący – dążą do\", by 70% nie było prezentowane jako twardy wymóg.", "section": "Następne kroki – blockquote (L1329)", "remove": false}, {"old": "na podstawie rozporządzenia (UE) 2025/40 (PPWR), art. 29 – EUR-Lex", "new": "na podstawie rozporządzenia (UE) 2025/40 (PPWR), art. 29 – EUR-Lex", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29", "why": "Poprawny podpis źródła regulacji.", "section": "Następne kroki – cite (L1330)", "remove": false}, {"old": "Opakowania wielokrotnego użytku we wdrożeniach bekuplast / Każde wdrożenie to osobna historia naszego Klienta.", "new": "Opakowania wielokrotnego użytku we wdrożeniach bekuplast / Każde wdrożenie to osobna historia naszego Klienta. Indywidualne wymagania, do których dopasowujemy optymalne rozwiązania.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/case-study/ (bekuplast oficjalnie publikuje case studies)", "why": "Wbrew pierwotnemu założeniu case studies NIE były zmyślone – bekuplast publikuje je pod /case-study/. Sekcja zostaje.", "section": "Case Studies – nagłówek/intro (L1358-1359)", "remove": false}, {"old": "ROSSMANN ... Intralogistyka sieci drogerii (DE) – pojemniki obiegowe w magazynie centralnym. ... 2025 · 160 000 pojemników", "new": "ROSSMANN · Intralogistyka sieci drogerii (Landsberg, DE) – pojemnik kompletacyjny w zautomatyzowanym magazynie centralnym · 2025 · 160 000 pojemników", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/case-study/rossmann/ (Landsberg, Niemcy; 2025; 160 000 pojemników)", "why": "Potwierdzone oficjalnie przez bekuplast: ROSSMANN, Landsberg (DE), 2025, 160 000 pojemników. UWAGA: bez cytatu osoby – nie dopisywać wypowiedzi (korpus: brak cytatów osób na case study).", "section": "Case Studies – ROSSMANN (L1365-1367)", "remove": false}, {"old": "Orbico ... Dystrybucja beauty i FMCG (PL) – pojemniki zwrotne w kompletacji zamówień. ... 2023 · 46 000 pojemników", "new": "Orbico · Dystrybucja beauty i FMCG (PL) – pojemniki contecline w zautomatyzowanych magazynach (AKL/Shuttle) · 2023 · 46 000 pojemników", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/case-study/orbico/ (contecline; 46 000; 2023)", "why": "Potwierdzone oficjalnie: Orbico, contecline, 46 000, 2023. Doprecyzowano produkt (contecline) zgodnie z korpusem.", "section": "Case Studies – Orbico (L1373-1375)", "remove": false}, {"old": "Onninen ... Dystrybucja materiałów budowlanych (PL) – pojemniki contecline. ... 2019 · 40 000 pojemników", "new": "Onninen · Dystrybucja materiałów budowlanych i instalacyjnych (PL) – 40 000 pojemników contecline w automatycznym magazynie Onnimat (projekt DOMINO) · 2019 · 40 000 pojemników", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/case-study/onninen/ (projekt DOMINO, Teolin; 40 000 contecline; 2019)", "why": "Potwierdzone oficjalnie: Onninen, contecline, 40 000, 2019, magazyn Onnimat/DOMINO w Teolinie.", "section": "Case Studies – Onninen (L1381-1383)", "remove": false}, {"old": "Auto Partner SA ... Dystrybucja części samochodowych (PL) – obieg zwrotny w centrum dystrybucyjnym. ... 2022 · 27 000 pojemników", "new": "Auto Partner SA · Dystrybucja części samochodowych (PL) – pojemniki contecline i silverline w magazynach AKL/Shuttle · 2022 · 27 000 pojemników", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/case-study/auto-partner/ (contecline + silverline; 27 000; 2022)", "why": "Potwierdzone oficjalnie: Auto Partner SA, contecline + silverline, 27 000, 2022. Doprecyzowano produkty zgodnie z korpusem.", "section": "Case Studies – Auto Partner SA (L1389-1391)", "remove": false}, {"old": "kalkulator pokaże próg rentowności i strukturę emisji CO₂ dla operatora fulfillmentu.", "new": "kalkulator pokaże próg rentowności i strukturę emisji CO₂ dla operatora fulfillmentu.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "opis funkcjonalności narzędzia klienta – nie twierdzenie faktograficzne", "why": "Opis własnego narzędzia bekuplast, nie zewnętrzny fakt – nieszkodliwe.", "section": "Koszt PPWR – akapit (L1410)", "remove": false}, {"old": "Oblicz koszt PPWR w 2 min.", "new": "Oblicz koszt PPWR w 2 min.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "deklaracja marketingowa o własnym narzędziu", "why": "Deklaracja UX dot. własnego kalkulatora – dopuszczalna.", "section": "Koszt PPWR – CTA (L1410)", "remove": false}, {"old": "Sieci handlowe to często sprzedawcy na Twoich platformach marketplace. Art. 29 PPWR obejmuje je tak samo jak operatorów e-commerce.", "new": "Sieci handlowe to często sprzedawcy na Twoich platformach marketplace. Art. 29 PPWR obejmuje je tak samo jak operatorów e-commerce.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29 ust. 1 (podmioty stosujące opakowania transportowe – ref. C2)", "why": "Poprawna teza regulacyjna – potwierdzone wobec PPWR (adresat = podmioty stosujące opakowania transportowe).", "section": "Powiązane – Handel/FMCG (L1426)", "remove": false}, {"old": "Operatorzy logistyczni B2B (Raben, Rohlig, DSV) obsługujący transport międzymagazynowy.", "new": "Operatorzy logistyczni B2B obsługujący transport międzymagazynowy.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – nazwy osób trzecich użyte przykładowo, niepotwierdzone jako klienci", "why": "Nazwy osób trzecich (Raben/Rohlig/DSV) sugerują relację/klientów – niepotwierdzone. Usuwamy nazwy.", "section": "Powiązane – Logistyka 3PL (L1433)", "remove": false}, {"old": "AKL, shuttle, WMS – fundament fulfillment center.", "new": "AKL, shuttle, WMS – fundament fulfillment center.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "terminologia branżowa ogólna – nie twierdzenie faktograficzne", "why": "Ogólna terminologia branżowa, nieszkodliwa.", "section": "Powiązane – Intralogistyka (L1440)", "remove": false}, {"old": "handel elektroniczny jest objęty wprost (art. 29 ust. 3) ... 40% ... do 2030 r. i 70% do 2040 r. ... zwolnione są mikroprzedsiębiorstwa udostępniające nie więcej niż 1000 kg opakowań rocznie (art. 29 ust. 13) ... Pudła tekturowe są wyłączone (art. 29 ust. 4 lit. d)", "new": "Art. 29 PPWR dotyczy podmiotów stosujących opakowania transportowe – handel elektroniczny jest objęty wprost (art. 29 ust. 3). Sieci handlowe, operatorzy fulfillmentu, kurierzy i platformy marketplace podlegają mu o tyle, o ile stosują takie opakowania. Obowiązek: 40% ponownego użycia opakowań transportowych do 2030 r. (cel wiążący) i 70% do 2040 r. (cel niewiążący – „dążą do\"). Z celów zwolnione są mikroprzedsiębiorstwa udostępniające nie więcej niż 1000 kg opakowań rocznie (art. 29 ust. 13). Pudła tekturowe są wyłączone z tych obowiązków (art. 29 ust. 4 lit. d), co jest istotne dla paczek e-commerce.", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "EUR-Lex 32025R0040 art. 29 ust. 1, 3, 4 lit. d, 13 (ref. A2/A3/B4)", "why": "Wszystkie elementy potwierdzone wobec PPWR_fakty_referencja_PL (art. 29 ust. 1, 3, 4 lit. d, 13). Korekta wobec zasady nadrzędnej 1: „aspiracyjny\"→„niewiążący – dążą do\" przy 70%/2040. Opis kategorii podmiotów (bez nazw marek) poprawny.", "section": "FAQ – art. 29 (L1454)", "remove": false}, {"old": "Dotyczy to m.in. Allegro Fulfillment, Amazon Logistics, InPost (fulfillment i paczkomaty), DPD, DHL, FedEx oraz kurierów lokalnych.", "new": "Tak, o ile stosują opakowania transportowe – a operatorzy fulfillmentu i platformy marketplace zwykle je stosują. Dotyczy to operatorów fulfillmentu, platform marketplace oraz firm kurierskich. Rozporządzenie nie wymienia ich z nazwy jako odrębnych adresatów – podlegają art. 29 jako podmioty stosujące opakowania transportowe.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – PPWR nie wymienia tych podmiotów z nazwy (ref. A3)", "why": "Nazwy osób trzecich (Allegro/Amazon/InPost/DPD/DHL/FedEx) – PPWR ich nie wymienia (ref. A3). Zamieniamy na kategorie podmiotów. UWAGA: nagłówek FAQ „Czy Allegro, InPost i DPD są objęte PPWR?\" również przeredagować, np. „Czy operatorzy fulfillmentu i kurierzy są objęci PPWR?\".", "section": "FAQ – Allegro/InPost/DPD (L1455)", "remove": false}, {"old": "Czy Allegro, InPost i DPD są objęte PPWR?", "new": "Czy operatorzy fulfillmentu, kurierzy i platformy marketplace są objęci PPWR?", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – nazwy marek osób trzecich w pytaniu", "why": "Element pominięty w pierwotnym audycie jako osobna pozycja. Nagłówek FAQ zawiera nazwy osób trzecich (Allegro/InPost/DPD) – neutralizujemy do kategorii podmiotów, spójnie z treścią odpowiedzi.", "section": "FAQ – nagłówek Allegro/InPost/DPD (L1455 summary)", "remove": false}, {"old": "projektujemy skrzynki pod skrytki paczkomatowe (InPost w rozmiarach S/M/L, automaty Allegro One Box). Czas projektu i prototypu to 8–12 tygodni. Wymaga uzgodnienia z operatorem paczkomatu.", "new": "Tak – projektujemy skrzynki dopasowane wymiarowo pod skrytki automatów paczkowych. Wymaga to uzgodnienia z operatorem automatu, a czas projektu i prototypu ustalamy indywidualnie.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "nazwy skrytek osób trzecich – brak; „8–12 tygodni\" – brak publicznego źródła w korpusie", "why": "Usuwamy nazwy skrytek osób trzecich (InPost S/M/L, Allegro One Box) i niepotwierdzony czas „8–12 tygodni\". Personalizacja wymiarów jest potwierdzona w korpusie (case studies), więc teza o projektowaniu zostaje w formie ogólnej. UWAGA: nagłówek FAQ „Czy można zrobić skrzynkę dopasowaną do skrytki paczkomatu InPost?\" również przeredagować bez nazwy „InPost\".", "section": "FAQ – skrzynka pod paczkomat (L1457)", "remove": false}, {"old": "Czy można zrobić skrzynkę dopasowaną do skrytki paczkomatu InPost?", "new": "Czy można zrobić skrzynkę dopasowaną do skrytki automatu paczkowego?", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – nazwa marki osoby trzeciej w pytaniu", "why": "Element pominięty w pierwotnym audycie jako osobna pozycja. Usuwamy nazwę „InPost\" z nagłówka, spójnie z neutralizacją odpowiedzi.", "section": "FAQ – nagłówek skrzynka pod paczkomat (L1457 summary)", "remove": false}, {"old": "Kary za niespełnienie celów PPWR określi polska ustawa krajowa (projekt UC100, w toku prac legislacyjnych). Ich ostateczna wysokość nie jest jeszcze przesądzona.", "new": "Kary za niespełnienie celów PPWR określi polska ustawa krajowa (w toku prac legislacyjnych). Zgodnie z art. 68 PPWR to państwa członkowskie ustanawiają kary skuteczne, proporcjonalne i odstraszające – ich ostateczna wysokość nie jest jeszcze przesądzona.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "mechanizm potwierdzony: EUR-Lex art. 68 (państwa ustalają kary do 12.02.2027 – ref. C1); numer „UC100\" niezweryfikowany", "why": "Mechanizm (kary ustali państwo członkowskie, art. 68 PPWR – ref. C1) potwierdzony. Numer „UC100\" niezweryfikowany – usuwamy numer.", "section": "FAQ – kary (L1458)", "remove": false}, {"old": "Clever move box to składana skrzynka z tworzywa – po zwrocie redukuje objętość do 84% w porównaniu ze skrzynkami sztywnymi.", "new": "Clever move box to składana skrzynka z tworzywa – po złożeniu redukuje objętość do 84% w porównaniu ze skrzynkami sztywnymi. Ogranicza puste przebiegi w transporcie zwrotnym (kurier zabiera na jednym przebiegu znacznie więcej zwracanych skrzynek).", "color": "green", "status": "PRAWDA_ZOSTAW", "stlab": "Potwierdzone – zostaje (prawda)", "src": "https://bekuplast.pl/produkty/pojemniki-o-zredukowanej-objetosci/", "why": "Redukcja do 84% potwierdzona w korpusie.", "section": "FAQ – clever move box / czym się różni (L1456)", "remove": false}, {"old": "Skrzynki składane z HDPE w jakości przemysłowej wytrzymują 80–120 cykli rotacji (zależnie od intensywności sztaplowania w transporcie).", "new": "Składane skrzynki transportowe z tworzywa są przeznaczone do wielokrotnej rotacji; realną liczbę cykli dobieramy do intensywności Twojego procesu.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – liczba cykli zmyślona; bekuplast nie deklaruje liczby cykli (korpus: tylko ogólne „wieloletnie użytkowanie\")", "why": "Liczba „80–120 cykli\" bez źródła; bekuplast nie podaje żywotności w cyklach ani latach (korpus „Uczciwe oznaczenie\": tylko ogólne „wieloletnie użytkowanie\"). Usuwamy liczbę i sporne przypisanie materiału (składane = PP-C/HDPE, ale bez deklaracji cykli).", "section": "FAQ – cykle clever move box (L1459)", "remove": false}, {"old": "To 5–8 lat eksploatacji w typowym 3PL e-commerce.", "new": "Zapewnia wieloletnią eksploatację zależnie od intensywności użytkowania.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – bekuplast nie podaje żywotności w latach (korpus: tylko „wieloletnie użytkowanie\")", "why": "Konkret „5–8 lat\" niepotwierdzony; korpus podaje tylko ogólne „wieloletnie użytkowanie\".", "section": "FAQ – cykle clever move box (L1459)", "remove": false}, {"old": "Tak – bekuplast obsługuje operatorów fulfillmentu w DACH od dekad. Współpracujemy z Hermes Fulfillment, DHL Supply Chain (DE) oraz polskimi operatorami.", "new": "Tak – bekuplast od lat obsługuje operatorów fulfillmentu i logistyki w regionie DACH oraz w Polsce.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – Hermes Fulfillment i DHL Supply Chain jako klienci niepotwierdzone w korpusie PL", "why": "Nazwy klientów (Hermes Fulfillment, DHL Supply Chain) niepotwierdzone jako wdrożenia bekuplast (korpus nie potwierdza tych klientów fulfillment DACH). Usuwamy nazwy; ogólna teza o obecności w DACH/PL dopuszczalna (siedziba grupy w Ringe, DE – korpus firma_fakt lokalizacje).", "section": "FAQ – DACH (L1460)", "remove": false}, {"old": "Czy macie doświadczenie z fulfillmentem 3PL w DACH?", "new": "Czy obsługujecie operatorów fulfillmentu i 3PL na rynkach DACH?", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – neutralne (brak publikowalnych, udokumentowanych wdrożeń u operatorów 3PL/fulfillment w DACH w katalogu; nie podajemy nazw klientów jako faktu)", "why": "Reguła 6/7: to nie jest dana produktowa z katalogu, lecz twierdzenie o doświadczeniu/klientach osób trzecich. Nie mamy potwierdzonych publicznie referencji 3PL w DACH, więc przeformułowujemy nagłówek FAQ na neutralne pytanie o obsługę rynków DACH (bez deklarowania konkretnych wdrożeń ani nazw klientów). Odpowiedź w treści pozostaje ogólna, bez nazw.", "section": "FAQ – nagłówek DACH (L1460)", "remove": false}, {"old": "Kontakt do 24 godzin", "new": "Szybki kontakt zwrotny", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "brak – neutralne (SLA czasu kontaktu nie jest publikowanym parametrem, brak pewności)", "why": "Reguła 3: 'Kontakt do 24 godzin' zamieniamy na neutralne 'Szybki kontakt zwrotny' bez deklarowania konkretnego czasu odpowiedzi (brak potwierdzonego SLA do publikacji).", "section": "Kontakt – lista korzyści (L1471)", "remove": false}, {"old": "Opakowania zwrotne dla e-commerce – składane skrzynki paczkomatowe, totes magazynowe i kuwety na zwroty dla operatorów fulfillmentu i 3PL. Art. 29 PPWR – 40% ponownego użycia do 2030 r.", "new": "Opakowania zwrotne dla e-commerce – składane skrzynki, pojemniki magazynowe i pojemniki na zwroty dla operatorów fulfillmentu i 3PL. Art. 29 PPWR – 40% ponownego użycia do 2030 r.", "color": "yellow", "status": "ZAMIEN_NA_NEUTRALNE", "stlab": "Zamienione na wersję neutralną", "src": "40%/2030 – EUR-Lex art. 29 ust. 1 (ref. A2, potwierdzone); „skrzynki paczkomatowe / totes / kuwety\" – nazwane kategorie niepotwierdzone jako oferta bekuplast", "why": "„Skrzynki paczkomatowe\" sugerują zgodność z automatami osób trzecich; „totes\"/„kuwety\" to nie są nazwane kategorie w ofercie bekuplast PL. Neutralizujemy nazwy produktowe; cel 40%/2030 (art. 29 ust. 1) zostaje.", "section": "Hero – lede (L1197)", "remove": false}]</script>
+<script>
+(function(){
+ var ITEMS=JSON.parse(document.getElementById('bk-data').textContent);
+ var esc=function(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;};
+ var norm=function(s){return (s||'').replace(/\s+/g,' ').trim();};
+ var linkify=function(s){s=esc(s);return s.replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');};
+ var EXCL_SEL='#bk-bar,#bk-tip,script,style,.meta-banner,.proto-nav';
+ function excluded(el){return el.closest && el.closest(EXCL_SEL);}
+ var allEls=Array.prototype.slice.call(document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,span,div,blockquote,cite,summary,details,a,td,article,section,strong,b,em')).filter(function(el){return !excluded(el);});
+ var cand=allEls.filter(function(el){return el.children.length<=6;});
+ var used=new Set(); var done=0;
+ function payload(it){return JSON.stringify({s:it.status,l:it.stlab,c:it.color,o:it.old,n:it.new,src:it.src,why:it.why});}
+ function annEl(el,it){
+   var sum=el.querySelector?el.querySelector('summary'):null;
+   if(el.tagName==='DETAILS' && sum){ // FAQ: zmień tylko odpowiedź, zostaw pytanie
+     var kids=el.querySelectorAll('p,div'); var ans=kids[kids.length-1]||el;
+     var newTxt=it.new, st=norm(sum.textContent);
+     if(norm(it.new).indexOf(st)===0){ newTxt=it.new.slice(it.new.toLowerCase().indexOf(st.toLowerCase())+st.length).trim(); }
+     ans.classList.add('bk','bk-'+it.color); ans.setAttribute('data-bk',payload(it));
+     if(it.status!=='PRAWDA_ZOSTAW' && !it.remove){ ans.textContent=newTxt; }
+     done++; return;
+   }
+   el.classList.add('bk','bk-'+it.color);
+   if(it.remove) el.classList.add('bk-removed');
+   el.setAttribute('data-bk',payload(it));
+   if(it.status!=='PRAWDA_ZOSTAW' && !it.remove){ el.textContent=it.new; }
+   done++;
+ }
+ function replaceSeg(cont,oldSeg,newSeg,it){
+   var w=document.createTreeWalker(cont,NodeFilter.SHOW_TEXT,null,false),tn;
+   while(tn=w.nextNode()){
+     if(tn.parentNode.closest('.bk'))continue;
+     var raw=tn.nodeValue.indexOf(oldSeg); if(raw<0)continue;
+     var span=document.createElement('span'); span.className='bk bk-'+it.color; span.setAttribute('data-bk',payload(it));
+     span.textContent=(it.status!=='PRAWDA_ZOSTAW')?newSeg:oldSeg;
+     var after=tn.splitText(raw); after.nodeValue=after.nodeValue.slice(oldSeg.length);
+     tn.parentNode.insertBefore(span,after); return true;
+   }
+   return false;
+ }
+ function wrapSub(el,it){
+   var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false),tn;
+   var target=norm(it.old);
+   while(tn=w.nextNode()){
+     var t=tn.nodeValue; var i=norm(t).indexOf(target);
+     if(i<0) continue;
+     // znajdź surowy indeks (przybliżenie: po normalizacji trudne — użyj indexOf na oryginale bez normalizacji)
+     var raw=t.indexOf(it.old); if(raw<0){ raw=t.replace(/\s+/g,' ').indexOf(target); if(raw<0) continue; }
+     var span=document.createElement('span');
+     span.className='bk bk-'+it.color;
+     span.setAttribute('data-bk',JSON.stringify({s:it.status,l:it.stlab,c:it.color,o:it.old,n:it.new,src:it.src,why:it.why}));
+     span.textContent=(it.status!=='PRAWDA_ZOSTAW'&&!it.remove)?it.new:it.old;
+     var after=tn.splitText(raw); after.nodeValue=after.nodeValue.slice(it.old.length);
+     tn.parentNode.insertBefore(span,after); done++; return true;
+   }
+   return false;
+ }
+ ITEMS.forEach(function(it){
+   var target=norm(it.old); if(!target) return;
+   // 1) dokładne dopasowanie całego elementu (najmniejszy)
+   var best=null;
+   for(var i=0;i<cand.length;i++){var el=cand[i]; if(used.has(el))continue; if(norm(el.textContent)===target){ if(!best||el.textContent.length<best.textContent.length)best=el; }}
+   if(best){ used.add(best); annEl(best,it); return; }
+   // 2) najmniejszy element zawierający jako podciąg
+   best=null;
+   for(var j=0;j<cand.length;j++){var el2=cand[j]; if(used.has(el2))continue; if(norm(el2.textContent).indexOf(target)>=0){ if(!best||el2.textContent.length<best.textContent.length)best=el2; }}
+   if(best){ used.add(best); if(!wrapSub(best,it)){ annEl(best,it);} return; }
+   // 3) złożony (segmenty rozdzielone ·/–): znajdź kartę-kontener zawierającą wszystkie segmenty
+   var segs=it.old.split(/\s(?:[·\u2013\u2014]|\.\.\.|\u2026)\s/).map(function(s){return s.trim();}).filter(Boolean);
+   if(segs.length>=2){
+     var cont=null;
+     for(var k=0;k<allEls.length;k++){var el3=allEls[k]; if(used.has(el3))continue; var tc=norm(el3.textContent);
+       var all=segs.every(function(s){return tc.indexOf(norm(s))>=0;}); if(all){ if(!cont||el3.textContent.length<cont.textContent.length)cont=el3; }}
+     if(cont){ used.add(cont);
+       var newSegs=it.new.split(/\s(?:[·\u2013\u2014]|\.\.\.|\u2026)\s/).map(function(s){return s.trim();});
+       if(it.status==='PRAWDA_ZOSTAW'||newSegs.length!==segs.length){ annEl(cont,it); return; }
+       var any=false;
+       for(var s2=0;s2<segs.length;s2++){ if(norm(segs[s2])!==norm(newSegs[s2])){ if(replaceSeg(cont,segs[s2],newSegs[s2],it))any=true; } }
+       if(!any){ annEl(cont,it); } else { done++; }
+       return;
+     }
+   }
+   // 4) fuzzy: ten sam element z drobną różnicą tekstu (prefiks/sufiks + zbliżona długość)
+   var pre=target.slice(0,42), suf=target.slice(-42), fb=null;
+   for(var f=0;f<allEls.length;f++){var el4=allEls[f]; if(used.has(el4))continue; var tc4=norm(el4.textContent);
+     if((tc4.indexOf(pre)>=0||tc4.indexOf(suf)>=0) && Math.abs(el4.textContent.length-it.old.length)<Math.max(28,0.45*it.old.length)){
+       if(!fb||el4.textContent.length<fb.textContent.length)fb=el4; }}
+   if(fb){ used.add(fb); annEl(fb,it); return; }
+   // 5) fallback po pokryciu słów+liczb (parafrazy, FAQ, cytaty ze skrótami „(...)", krótkie nagłówki): najmniejszy pasujący element
+   var qw=target.toLowerCase().split(/[^0-9a-ząćęłńóśźż]+/i).filter(function(w){return w.length>=4 || /^[0-9]+$/.test(w);});
+   if(qw.length>=2){
+     var short=qw.length<=4;
+     var thr=short?0.8:0.6, cap=short?Math.max(160,3*it.old.length):Math.max(1200,4*it.old.length);
+     var bestE=null, bestLen=1e9;
+     for(var g=0;g<allEls.length;g++){var el5=allEls[g]; if(used.has(el5))continue; var L=el5.textContent.length; if(L>cap)continue;
+       var t5=norm(el5.textContent).toLowerCase(); var hit=0;
+       for(var q=0;q<qw.length;q++){ if(t5.indexOf(qw[q])>=0)hit++; }
+       if(hit/qw.length>=thr && L<bestLen){ bestLen=L; bestE=el5; }}
+     if(bestE){ used.add(bestE); annEl(bestE,it); return; }
+   }
+ });
+ document.getElementById('bk-cnt').textContent=done+' / '+ITEMS.length+' oznaczonych';
+ document.body.classList.add('bk-on');
+ // tooltip
+ var tip=document.getElementById('bk-tip');
+ function show(el,e){
+   var data; try{data=JSON.parse(el.getAttribute('data-bk'));}catch(_){return;}
+   var changed=data.s!=='PRAWDA_ZOSTAW';
+   var removed=/^USUN/i.test((data.n||'').trim());
+   var h='<div class="bk-h">'+esc(data.l)+'</div><div class="bk-b">';
+   if(changed){ h+='<div class="bk-row"><span class="bk-k">Było</span><span class="bk-v bk-old">'+esc(data.o)+'</span></div>';
+                h+='<div class="bk-row"><span class="bk-k">Jest</span><span class="bk-v bk-new">'+(removed?'(element usunięty ze strony)':esc(data.n))+'</span></div>'; }
+   else { h+='<div class="bk-row"><span class="bk-k">Treść (potwierdzona)</span><span class="bk-v bk-new">'+esc(data.n)+'</span></div>'; }
+   h+='<div class="bk-row"><span class="bk-k">Źródło prawdy</span><span class="bk-v">'+linkify(data.src)+'</span></div>';
+   h+='<div class="bk-row"><span class="bk-k">Dlaczego</span><span class="bk-v">'+esc(data.why)+'</span></div></div>';
+   tip.className='c-'+data.c; tip.innerHTML=h; tip.style.display='block';
+   pos(e);
+ }
+ function pos(e){
+   var pad=14,w=tip.offsetWidth,h=tip.offsetHeight,x=e.clientX+pad,y=e.clientY+pad;
+   if(x+w>innerWidth-8)x=e.clientX-w-pad; if(y+h>innerHeight-8)y=e.clientY-h-pad; if(y<8)y=8;
+   tip.style.left=x+'px'; tip.style.top=y+'px';
+ }
+ document.addEventListener('mouseover',function(e){var el=e.target.closest('.bk'); if(el&&el.hasAttribute('data-bk')){show(el,e);}else{tip.style.display='none';}});
+ document.addEventListener('mousemove',function(e){var el=e.target.closest('.bk'); if(el&&tip.style.display==='block')pos(e);});
+ var btn=document.getElementById('bk-toggle');
+ btn.addEventListener('click',function(){document.body.classList.toggle('bk-on');var on=document.body.classList.contains('bk-on');btn.textContent=on?'Ukryj podświetlenia':'Pokaż podświetlenia';btn.className=on?'':'off';if(!on)tip.style.display='none';});
+})();
+</script>
+</body>
+</html>
